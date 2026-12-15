@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 720" role="img" aria-label="Dreamscape Monoliths surreal digital artwork">
+  <defs>
+    <linearGradient id="twilightSky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#353130"/>
+      <stop offset="45%" stop-color="#8B5A47"/>
+      <stop offset="100%" stop-color="#E7CEB5"/>
+    </linearGradient>
+    <linearGradient id="dune1" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#C98765"/>
+      <stop offset="100%" stop-color="#A66144"/>
+    </linearGradient>
+    <linearGradient id="monolith" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#F6EDE2"/>
+      <stop offset="55%" stop-color="#D7C3AE"/>
+      <stop offset="100%" stop-color="#6F5648"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="720" fill="url(#twilightSky)"/>
+  <!-- Glowing Horizon Sun -->
+  <circle cx="400" cy="400" r="145" fill="#F8E9D6" opacity="0.85"/>
+  <!-- Floating Geometric Stone Monoliths -->
+  <polygon points="400,115 475,270 400,340 325,270" fill="url(#monolith)"/>
+  <polygon points="400,115 475,270 400,340" fill="#252525" opacity="0.22"/>
+  <rect x="215" y="210" width="46" height="110" rx="6" fill="#E8D8C8" opacity="0.88"/>
+  <circle cx="565" cy="225" r="32" fill="#E8D8C8" opacity="0.9"/>
+  <!-- Desert Dunes -->
+  <path d="M 0 500 Q 220 430 430 500 T 800 475 L 800 720 L 0 720 Z" fill="url(#dune1)"/>
+  <path d="M 0 570 Q 260 510 510 585 T 800 555 L 800 720 L 0 720 Z" fill="#3B2E29" opacity="0.85"/>
+  <!-- Mist Band -->
+  <ellipse cx="400" cy="465" rx="340" ry="26" fill="#F8F5EF" opacity="0.32"/>
+</svg>

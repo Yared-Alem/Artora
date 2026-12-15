@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" role="img" aria-label="Marcus Vance portrait">
+  <rect width="400" height="400" fill="#DED4C5"/>
+  <rect x="240" y="55" width="110" height="145" rx="3" fill="#F8F5EF" stroke="#B7AA98" stroke-width="4"/>
+  <!-- Sweater -->
+  <path d="M 65 400 C 75 300, 128 272, 200 272 C 272 272, 325 300, 335 400 Z" fill="#252525"/>
+  <!-- Neck & Face -->
+  <rect x="176" y="218" width="48" height="65" rx="18" fill="#D4A488"/>
+  <rect x="142" y="108" width="116" height="136" rx="54" fill="#DFB195"/>
+  <!-- Hair & Beard -->
+  <path d="M 140 155 C 140 96, 178 84, 205 86 C 242 88, 260 118, 260 155 C 242 126, 218 118, 194 120 C 166 122, 150 135, 140 155 Z" fill="#2E2A28"/>
+  <path d="M 152 195 C 155 232, 178 248, 200 248 C 222 248, 245 232, 248 195" fill="none" stroke="#2E2A28" stroke-width="10" stroke-linecap="round" opacity="0.28"/>
+  <!-- Glasses -->
+  <circle cx="177" cy="172" r="16" fill="none" stroke="#252525" stroke-width="3"/>
+  <circle cx="223" cy="172" r="16" fill="none" stroke="#252525" stroke-width="3"/>
+  <line x1="193" y1="172" x2="207" y2="172" stroke="#252525" stroke-width="3"/>
+  <circle cx="177" cy="172" r="3.5" fill="#252525"/>
+  <circle cx="223" cy="172" r="3.5" fill="#252525"/>
+  <path d="M 188 210 Q 200 217 212 210" fill="none" stroke="#854B34" stroke-width="3" stroke-linecap="round"/>
+</svg>

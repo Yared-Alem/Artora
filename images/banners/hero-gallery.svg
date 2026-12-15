@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 850" role="img" aria-label="Sunlit ARTORA contemporary gallery interior">
+  <defs>
+    <linearGradient id="wallGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#F8F5EF"/>
+      <stop offset="55%" stop-color="#EDE4D6"/>
+      <stop offset="100%" stop-color="#DFD3C1"/>
+    </linearGradient>
+    <linearGradient id="sunbeam" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.55"/>
+      <stop offset="100%" stop-color="#F8F5EF" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="canvasGrad" x1="0" y1="0" x2="0.8" y2="1">
+      <stop offset="0%" stop-color="#C87D5C"/>
+      <stop offset="48%" stop-color="#B86B4B"/>
+      <stop offset="100%" stop-color="#7B422D"/>
+    </linearGradient>
+    <linearGradient id="floorGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#D8CCBA"/>
+      <stop offset="100%" stop-color="#C3B49E"/>
+    </linearGradient>
+    <filter id="softShadow" x="-15%" y="-15%" width="130%" height="130%">
+      <feDropShadow dx="0" dy="18" stdDeviation="16" flood-color="#252525" flood-opacity="0.18"/>
+    </filter>
+  </defs>
+  <!-- Gallery Wall -->
+  <rect width="800" height="650" fill="url(#wallGrad)"/>
+  <!-- Floor -->
+  <rect y="650" width="800" height="200" fill="url(#floorGrad)"/>
+  <line x1="0" y1="650" x2="800" y2="650" stroke="#B7A892" stroke-width="2"/>
+  <!-- Architectural Archway Shadow -->
+  <path d="M 60 650 L 60 220 A 150 150 0 0 1 360 220 L 360 650 Z" fill="#E6DAC8" opacity="0.5"/>
+  <!-- Main Framed Artwork on Gallery Wall -->
+  <g filter="url(#softShadow)">
+    <rect x="200" y="105" width="400" height="470" rx="4" fill="#252525"/>
+    <rect x="216" y="121" width="368" height="438" fill="#F8F5EF"/>
+    <rect x="242" y="148" width="316" height="384" fill="#EFE7DA"/>
+    <!-- Abstract Impasto Painting Inside Frame -->
+    <path d="M 242 400 Q 320 310 410 355 T 558 290 L 558 532 L 242 532 Z" fill="url(#canvasGrad)" opacity="0.92"/>
+    <circle cx="435" cy="248" r="68" fill="#D59A73" opacity="0.85"/>
+    <path d="M 270 215 C 310 165, 390 190, 385 265 C 380 330, 295 340, 270 285 Z" fill="#252525" opacity="0.86"/>
+    <path d="M 290 445 Q 390 390 520 460" fill="none" stroke="#F8F5EF" stroke-width="9" stroke-linecap="round" opacity="0.7"/>
+    <path d="M 330 230 Q 410 275 495 215" fill="none" stroke="#F8F5EF" stroke-width="5" stroke-linecap="round" opacity="0.65"/>
+  </g>
+  <!-- Museum Wall Plaque -->
+  <rect x="625" y="455" width="44" height="28" rx="2" fill="#FFFFFF" opacity="0.85" stroke="#C5B9A7"/>
+  <!-- Gallery Travertine Bench -->
+  <g filter="url(#softShadow)">
+    <rect x="235" y="610" width="330" height="32" rx="4" fill="#F2ECE1"/>
+    <rect x="275" y="642" width="42" height="58" fill="#E1D6C5"/>
+    <rect x="483" y="642" width="42" height="58" fill="#E1D6C5"/>
+  </g>
+  <!-- Sculptural Ceramic Vase on Left -->
+  <path d="M 118 650 C 98 610, 102 560, 126 540 L 126 518 L 154 518 L 154 540 C 178 560, 182 610, 162 650 Z" fill="#B86B4B"/>
+  <path d="M 140 518 Q 125 440 88 395 M 140 518 Q 158 430 192 385 M 140 518 Q 138 425 142 365" fill="none" stroke="#4D4842" stroke-width="2.5" stroke-linecap="round"/>
+  <ellipse cx="95" cy="405" rx="14" ry="7" transform="rotate(-32 95 405)" fill="#6C735B"/>
+  <ellipse cx="182" cy="398" rx="13" ry="6" transform="rotate(28 182 398)" fill="#7E856B"/>
+  <ellipse cx="142" cy="368" rx="11" ry="6" transform="rotate(-10 142 368)" fill="#6C735B"/>
+  <!-- Warm Afternoon Sunbeam Overlay -->
+  <polygon points="0,0 440,0 760,850 180,850" fill="url(#sunbeam)"/>
+</svg>

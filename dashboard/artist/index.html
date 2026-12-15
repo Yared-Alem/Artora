@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Artist Dashboard — ARTORA</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="../../css/style.css">
+  <link rel="stylesheet" href="../../css/components.css">
+  <link rel="stylesheet" href="../../css/responsive.css">
+</head>
+<body>
+  <header class="site-header" id="site-header">
+    <div class="container navbar">
+      <a href="index.html" class="brand-logo"><span class="brand-logo__mark">A</span><span>ARTORA</span></a>
+      <nav class="nav-links" aria-label="Artist Workspace Navigation">
+        <a href="index.html" class="nav-link is-active">Artist Dashboard</a>
+      </nav>
+      <div class="nav-actions">
+        <div class="auth-controls" id="auth-controls"></div>
+        <button type="button" class="icon-btn nav-toggle" id="mobile-nav-open" aria-label="Open menu">&#9776;</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="mobile-nav" id="mobile-nav" aria-hidden="true">
+    <div class="mobile-nav__backdrop" data-close-mobile-nav></div>
+    <div class="mobile-nav__panel">
+      <div class="mobile-nav__header"><span class="brand-logo"><span class="brand-logo__mark">A</span><span>ARTORA</span></span><button type="button" class="icon-btn" data-close-mobile-nav>&times;</button></div>
+      <nav class="mobile-nav__links">
+        <a href="index.html" class="mobile-nav__link is-active">Artist Dashboard</a>
+      </nav>
+      <div class="mobile-nav__auth" id="mobile-auth-controls"></div>
+    </div>
+  </div>
+
+  <main id="artist-dashboard">
+    <section class="page-hero">
+      <div class="container">
+        <span class="eyebrow">Creator Workspace</span>
+        <h1 class="page-hero__title">Artist Dashboard</h1>
+        <p class="page-hero__subtitle">Manage your artist profile, upload artwork images (reviewed by Admin before publishing), manage orders, and reply to custom commissions.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container dashboard-shell">
+        <aside class="dashboard-sidebar">
+          <div class="dashboard-sidebar__title">Artist Menu</div>
+          <nav class="dashboard-nav">
+            <button type="button" class="dashboard-nav__btn is-active" data-panel="panel-artist-upload">Upload &amp; Post Work</button>
+            <button type="button" class="dashboard-nav__btn" data-panel="panel-artist-works">My Artworks &amp; Posts</button>
+            <button type="button" class="dashboard-nav__btn" data-panel="panel-artist-profile">Artist Profile</button>
+            <button type="button" class="dashboard-nav__btn" data-panel="panel-artist-orders">Manage Orders</button>
+            <button type="button" class="dashboard-nav__btn" data-panel="panel-artist-custom">Custom Requests</button>
+            <button type="button" class="dashboard-nav__btn" data-panel="panel-artist-earnings">Earnings Overview</button>
+          </nav>
+        </aside>
+
+        <div class="dashboard-main">
+          <div class="stats-grid">
+            <div class="stat-card"><div class="stat-card__label">Total Submissions</div><div class="stat-card__value" id="artist-stat-total">0</div></div>
+            <div class="stat-card"><div class="stat-card__label">Pending Approval</div><div class="stat-card__value" id="artist-stat-pending">0</div></div>
+            <div class="stat-card"><div class="stat-card__label">Approved &amp; Live</div><div class="stat-card__value" id="artist-stat-approved">0</div></div>
+            <div class="stat-card"><div class="stat-card__label">Total Earnings</div><div class="stat-card__value" id="artist-stat-earnings">$0</div></div>
+          </div>
+
+          <!-- Upload & Post Work -->
+          <div class="dashboard-panel surface-card" id="panel-artist-upload">
+            <h2 class="section-title" style="font-size: 1.55rem;">Post New Artwork</h2>
+            <p class="section-subtitle" style="margin-bottom: 1.5rem;">All uploaded artwork images stay <strong>Pending Admin Approval</strong> until reviewed and approved.</p>
+
+            <form id="artist-submit-work-form">
+              <div class="form-group"><label class="form-label" for="work-title">Artwork Title</label><input type="text" id="work-title" class="form-control" placeholder="e.g., Sienna Horizon" required></div>
+              <div class="form-group"><label class="form-label" for="work-category">Category</label><select id="work-category" class="form-control"></select></div>
+              <div class="form-group">
+                <label class="form-label" for="work-post-type">Post Type</label>
+                <select id="work-post-type" class="form-control">
+                  <option value="sale">Available for Sale (Marketplace + Feed)</option>
+                  <option value="showcase">Creative Showcase Only (Feed Only)</option>
+                </select>
+              </div>
+              <div class="form-group" id="work-price-group"><label class="form-label" for="work-price">Price (USD)</label><input type="number" id="work-price" class="form-control" min="10" value="320"></div>
+              <div class="form-group"><label class="form-label" for="work-dimensions">Dimensions / Format</label><input type="text" id="work-dimensions" class="form-control" placeholder="e.g., 60 × 80 cm"></div>
+              <div class="form-group"><label class="form-label" for="work-image-file">Upload Your Art Image (JPG, PNG, WebP)</label><input type="file" id="work-image-file" class="form-control" accept="image/*"></div>
+              <div class="form-group">
+                <label class="form-label" for="work-image-preset">Or Choose a Studio Sample Image</label>
+                <select id="work-image-preset" class="form-control">
+                  <option value="images/artworks/artwork-terracotta-dawn.jpg">Terracotta Impasto Sample</option>
+                  <option value="images/artworks/artwork-solitude-charcoal.jpg">Charcoal Portrait Sample</option>
+                  <option value="images/artworks/artwork-botanical-ethereal.svg">Botanical Illustration Sample</option>
+                  <option value="images/artworks/artwork-golden-arch.svg">Golden Archway Photo Sample</option>
+                </select>
+                <div class="upload-preview" id="work-image-preview"></div>
+              </div>
+              <div class="form-group"><label class="form-label" for="work-caption">Caption &amp; Description</label><textarea id="work-caption" rows="3" class="form-control" placeholder="Share inspiration, medium, and story behind this work..." required></textarea></div>
+              <button type="submit" class="btn btn--primary">Submit for Admin Approval</button>
+            </form>
+          </div>
+
+          <!-- My Artworks & Posts -->
+          <div class="dashboard-panel surface-card" id="panel-artist-works" hidden>
+            <h2 class="section-title" style="font-size: 1.55rem; margin-bottom: 1rem;">My Submitted Works &amp; Portfolio</h2>
+            <div class="approval-list" id="artist-works-list"></div>
+          </div>
+
+          <!-- Artist Profile Editor -->
+          <div class="dashboard-panel surface-card" id="panel-artist-profile" hidden>
+            <h2 class="section-title" style="font-size: 1.55rem; margin-bottom: 1rem;">Manage Artist Profile</h2>
+            <form id="artist-profile-form">
+              <div class="form-group"><label class="form-label" for="artist-edit-name">Display Name</label><input type="text" id="artist-edit-name" class="form-control" required></div>
+              <div class="form-group"><label class="form-label" for="artist-edit-specialty">Specialty</label><input type="text" id="artist-edit-specialty" class="form-control" required></div>
+              <div class="form-group"><label class="form-label" for="artist-edit-location">Location</label><input type="text" id="artist-edit-location" class="form-control" required></div>
+              <div class="form-group"><label class="form-label" for="artist-edit-bio">Biography</label><textarea id="artist-edit-bio" rows="3" class="form-control" required></textarea></div>
+              <div class="form-group"><label class="form-label" for="artist-edit-avatar">Upload Profile Picture</label><input type="file" id="artist-edit-avatar" class="form-control" accept="image/*"></div>
+              <button type="submit" class="btn btn--primary">Save Artist Profile</button>
+            </form>
+          </div>
+
+          <!-- Manage Orders -->
+          <div class="dashboard-panel surface-card" id="panel-artist-orders" hidden>
+            <h2 class="section-title" style="font-size: 1.55rem; margin-bottom: 1rem;">Manage Artwork Orders</h2>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead><tr><th>Order</th><th>Customer</th><th>Artwork</th><th>Price</th><th>Status</th><th>Action</th></tr></thead>
+                <tbody id="artist-orders-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Custom Requests -->
+          <div class="dashboard-panel surface-card" id="panel-artist-custom" hidden>
+            <h2 class="section-title" style="font-size: 1.55rem; margin-bottom: 1rem;">Custom Artwork Requests</h2>
+            <div class="approval-list" id="artist-custom-requests-list"></div>
+          </div>
+
+          <!-- Earnings Overview -->
+          <div class="dashboard-panel surface-card" id="panel-artist-earnings" hidden>
+            <h2 class="section-title" style="font-size: 1.55rem; margin-bottom: 0.75rem;">Earnings Overview</h2>
+            <div id="artist-earnings-summary"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="toast-container" id="toast-container" aria-live="polite"></div>
+
+  <script src="../../js/mock-data.js"></script>
+  <script src="../../js/main.js"></script>
+  <script src="../../js/navigation.js"></script>
+  <script src="../../js/authentication.js"></script>
+  <script src="../../js/dashboard.js"></script>
+</body>
+</html>

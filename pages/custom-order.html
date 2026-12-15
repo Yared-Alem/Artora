@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Custom Artwork Request — ARTORA</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+</head>
+<body>
+  <header class="site-header" id="site-header">
+    <div class="container navbar">
+      <a href="../index.html" class="brand-logo"><span class="brand-logo__mark">A</span><span>ARTORA</span></a>
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="../index.html" class="nav-link">Home</a>
+        <a href="explore.html" class="nav-link">Explore</a>
+        <a href="feed.html" class="nav-link">Creative Feed</a>
+        <a href="gallery.html" class="nav-link">Marketplace</a>
+        <a href="artists.html" class="nav-link">Artists</a>
+      </nav>
+      <div class="nav-actions">
+        <div class="auth-controls" id="auth-controls">
+          <a href="login.html" class="btn btn--ghost btn--sm">Login</a>
+          <a href="register.html" class="btn btn--primary btn--sm">Register</a>
+        </div>
+        <button type="button" class="icon-btn nav-toggle" id="mobile-nav-open" aria-label="Open menu">&#9776;</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="mobile-nav" id="mobile-nav" aria-hidden="true">
+    <div class="mobile-nav__backdrop" data-close-mobile-nav></div>
+    <div class="mobile-nav__panel">
+      <div class="mobile-nav__header"><span class="brand-logo"><span class="brand-logo__mark">A</span><span>ARTORA</span></span><button type="button" class="icon-btn" data-close-mobile-nav>&times;</button></div>
+      <nav class="mobile-nav__links">
+        <a href="../index.html" class="mobile-nav__link">Home</a>
+        <a href="explore.html" class="mobile-nav__link">Explore</a>
+        <a href="feed.html" class="mobile-nav__link">Creative Feed</a>
+        <a href="gallery.html" class="mobile-nav__link">Marketplace</a>
+        <a href="artists.html" class="mobile-nav__link">Artists</a>
+      </nav>
+    </div>
+  </div>
+
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <span class="eyebrow">Bespoke Commissions</span>
+        <h1 class="page-hero__title">Have an Idea? Let&rsquo;s Turn It Into Art.</h1>
+        <p class="page-hero__subtitle">Select an artist, describe your vision, attach reference images, and set your budget.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container custom-form-grid">
+        <form class="surface-card" id="custom-order-form">
+          <h2 class="section-title" style="font-size: 1.6rem;">Commission Brief</h2>
+          <div class="form-group">
+            <label class="form-label" for="custom-artist">Select Artist</label>
+            <select id="custom-artist" class="form-control" required>
+              <option value="Elena Rostova">Elena Rostova — Oil Painting</option>
+              <option value="Marcus Vance">Marcus Vance — Charcoal &amp; Pencil Drawing</option>
+              <option value="Sora Takahashi">Sora Takahashi — Digital Art &amp; Graphic Design</option>
+              <option value="Mateo Alverez">Mateo Alverez — Fine-Art Photography</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="custom-category">Artwork Category</label>
+            <select id="custom-category" class="form-control" required>
+              <option value="Painting">Painting</option>
+              <option value="Pencil Drawing">Pencil Drawing</option>
+              <option value="Digital Art">Digital Art</option>
+              <option value="Graphic Design">Graphic Design</option>
+              <option value="Photography">Photography</option>
+              <option value="Illustration">Illustration</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="custom-budget">Estimated Budget (USD)</label>
+            <input type="number" id="custom-budget" class="form-control" min="50" placeholder="450" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="custom-description">Describe Your Artwork</label>
+            <textarea id="custom-description" rows="4" class="form-control" placeholder="Share dimensions, subject, mood, color palette, and deadline..." required></textarea>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="custom-reference">Reference Images (Optional)</label>
+            <input type="file" id="custom-reference" class="form-control" accept="image/*" multiple>
+            <div class="upload-preview" id="upload-preview"></div>
+          </div>
+          <button type="submit" class="btn btn--primary btn--full">Submit Custom Artwork Request</button>
+        </form>
+
+        <aside class="surface-card">
+          <img src="../images/banners/custom-commission.svg" alt="Artist commission table" style="border-radius: var(--radius-md); margin-bottom: 1.25rem;">
+          <h3 class="font-heading" style="margin-bottom: 0.5rem;">How Custom Orders Work</h3>
+          <p style="font-size: var(--text-sm); color: var(--color-text-muted); margin-bottom: 1rem;">
+            1. Submit your brief (account required).<br>
+            2. Receive an artist proposal &amp; quote.<br>
+            3. Track progress: Pending &rarr; Accepted &rarr; In Progress &rarr; Completed &rarr; Delivered.
+          </p>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-bottom" style="padding-top: 0;">
+        <p>&copy; 2026 ARTORA &middot; <a href="../index.html">Back to Homepage</a></p>
+        <div class="footer-legal"><a href="about.html">About</a><a href="contact.html">Contact</a></div>
+      </div>
+    </div>
+  </footer>
+
+  <div class="modal" id="auth-modal" aria-hidden="true"><div class="modal__backdrop" data-close-modal="auth-modal"></div><div class="modal__dialog"><button type="button" class="modal__close" data-close-modal="auth-modal">&times;</button><h2 class="modal__title">Sign In to Continue</h2><p class="modal__subtitle" id="auth-modal-context"></p><div class="auth-tabs"><button type="button" class="auth-tab is-active" data-auth-tab="login">Login</button><button type="button" class="auth-tab" data-auth-tab="register">Register</button></div><form id="login-form" novalidate><div class="form-group"><label class="form-label" for="login-email">Email</label><input type="email" id="login-email" class="form-control" required></div><div class="form-group"><label class="form-label" for="login-password">Password</label><input type="password" id="login-password" class="form-control" required></div><p class="form-error" id="login-error"></p><button type="submit" class="btn btn--primary btn--full">Sign In &amp; Continue</button></form><form id="register-form" hidden novalidate><div class="form-group"><label class="form-label" for="register-name">Full Name</label><input type="text" id="register-name" class="form-control" required></div><div class="form-group"><label class="form-label" for="register-email">Email</label><input type="email" id="register-email" class="form-control" required></div><div class="form-group"><label class="form-label" for="register-role">Role</label><select id="register-role" class="form-control"><option value="customer">Customer</option><option value="artist">Artist (Pending Approval)</option></select></div><div class="form-group"><label class="form-label" for="register-password">Password</label><input type="password" id="register-password" class="form-control" required></div><p class="form-error" id="register-error"></p><button type="submit" class="btn btn--primary btn--full">Create Account &amp; Continue</button></form></div></div>
+  <div class="toast-container" id="toast-container" aria-live="polite"></div>
+
+  <script src="../js/mock-data.js"></script>
+  <script src="../js/main.js"></script>
+  <script src="../js/navigation.js"></script>
+  <script src="../js/authentication.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const fileInput = document.getElementById('custom-reference');
+      const preview = document.getElementById('upload-preview');
+      const form = document.getElementById('custom-order-form');
+      const artistSelect = document.getElementById('custom-artist');
+
+      const requestedArtist = new URLSearchParams(window.location.search).get('artist');
+      if (requestedArtist && artistSelect) {
+        const match = Array.from(artistSelect.options).find((opt) =>
+          opt.value.toLowerCase().includes(requestedArtist.toLowerCase())
+        );
+        if (match) artistSelect.value = match.value;
+      }
+
+      let uploadedRefs = [];
+
+      if (fileInput && preview) {
+        fileInput.addEventListener('change', () => {
+          preview.innerHTML = '';
+          uploadedRefs = [];
+          Array.from(fileInput.files || []).slice(0, 3).forEach((file) => {
+            if (!file.type.startsWith('image/')) return;
+            const reader = new FileReader();
+            reader.onload = () => {
+              const dataUrl = String(reader.result || '');
+              uploadedRefs.push(dataUrl);
+              const img = document.createElement('img');
+              img.src = dataUrl;
+              img.alt = file.name;
+              preview.appendChild(img);
+            };
+            reader.readAsDataURL(file);
+          });
+        });
+      }
+
+      if (form) {
+        form.addEventListener('submit', (e) => {
+          e.preventDefault();
+          const artistFull = document.getElementById('custom-artist').value;
+          const artistName = artistFull.split(' — ')[0].trim();
+          const category = document.getElementById('custom-category').value;
+          const budget = Number(document.getElementById('custom-budget').value || 250);
+          const description = document.getElementById('custom-description').value.trim();
+
+          window.ARTORA.auth.requireAuth(
+            `Please sign in or register to submit your custom artwork request to ${artistName}.`,
+            (user) => {
+              if (window.ARTORA.store) {
+                const list = window.ARTORA.store.getCustomRequests();
+                list.unshift({
+                  id: 'REQ-' + Date.now().toString().slice(-4),
+                  customerName: user.name,
+                  customerEmail: user.email,
+                  artistName,
+                  category,
+                  budget,
+                  description,
+                  references: uploadedRefs.slice(),
+                  proposalPrice: null,
+                  proposalNote: '',
+                  status: 'Pending',
+                  createdAt: new Date().toISOString().slice(0, 10)
+                });
+                window.ARTORA.store.saveCustomRequests(list);
+                window.ARTORA.store.addNotification('artist', `New custom request from ${user.name} (${category}, $${budget}).`);
+                window.ARTORA.store.addNotification('customer', `Custom artwork request sent to ${artistName}.`);
+              }
+              window.ARTORA.utils.showToast(`Custom request sent to ${artistName}! Track it in your dashboard.`);
+              uploadedRefs = [];
+              form.reset();
+              preview.innerHTML = '';
+            }
+          );
+        });
+      }
+    });
+  </script>
+</body>
+</html>

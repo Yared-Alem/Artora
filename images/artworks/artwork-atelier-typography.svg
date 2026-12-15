@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 720" role="img" aria-label="Atelier Bauhaus modernist graphic design print">
+  <rect width="800" height="720" fill="#F4EFE6"/>
+  <!-- Subtle Swiss Grid -->
+  <g stroke="#252525" stroke-opacity="0.08" stroke-width="1">
+    <line x1="200" y1="0" x2="200" y2="720"/>
+    <line x1="400" y1="0" x2="400" y2="720"/>
+    <line x1="600" y1="0" x2="600" y2="720"/>
+    <line x1="0" y1="180" x2="800" y2="180"/>
+    <line x1="0" y1="360" x2="800" y2="360"/>
+    <line x1="0" y1="540" x2="800" y2="540"/>
+  </g>
+  <!-- Bold Geometric Shapes -->
+  <rect x="90" y="90" width="290" height="290" fill="#E2D6C5"/>
+  <path d="M 400 90 A 290 290 0 0 1 690 380 L 400 380 Z" fill="#B86B4B"/>
+  <circle cx="245" cy="495" r="145" fill="#252525"/>
+  <circle cx="545" cy="495" r="110" fill="none" stroke="#252525" stroke-width="18"/>
+  <circle cx="545" cy="495" r="46" fill="#B86B4B"/>
+  <rect x="380" y="360" width="40" height="280" fill="#F4EFE6"/>
+  <line x1="90" y1="650" x2="710" y2="650" stroke="#252525" stroke-width="3"/>
+</svg>

@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 650" role="img" aria-label="Custom artwork commission studio desk">
+  <defs>
+    <linearGradient id="deskBg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#E8DFD2"/>
+      <stop offset="100%" stop-color="#D4C6B2"/>
+    </linearGradient>
+    <filter id="cardShadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="12" stdDeviation="12" flood-color="#252525" flood-opacity="0.16"/>
+    </filter>
+  </defs>
+  <rect width="800" height="650" fill="url(#deskBg)"/>
+  <!-- Linen Tablecloth Corner -->
+  <polygon points="0,0 320,0 0,380" fill="#F8F5EF" opacity="0.65"/>
+  <!-- Sketchbook / Cotton Paper -->
+  <g filter="url(#cardShadow)" transform="rotate(-4 390 325)">
+    <rect x="195" y="105" width="390" height="455" rx="6" fill="#FAF7F2" stroke="#D8CEC0" stroke-width="2"/>
+    <!-- Custom Portrait Study in Progress -->
+    <path d="M 390 195 C 435 195, 465 235, 460 285 C 455 340, 420 370, 390 370 C 360 370, 325 340, 320 285 C 315 235, 345 195, 390 195 Z" fill="#EFE6D8"/>
+    <path d="M 332 275 Q 350 205 405 202 Q 455 205 458 272" fill="none" stroke="#252525" stroke-width="3" stroke-linecap="round"/>
+    <path d="M 355 278 Q 370 270 382 278 M 404 278 Q 416 270 428 278" fill="none" stroke="#252525" stroke-width="2.2" stroke-linecap="round"/>
+    <path d="M 390 278 L 385 312 L 396 314" fill="none" stroke="#252525" stroke-width="2" stroke-linecap="round"/>
+    <path d="M 374 334 Q 390 342 408 333" fill="none" stroke="#B86B4B" stroke-width="2.5" stroke-linecap="round"/>
+    <path d="M 310 470 Q 345 390 390 390 Q 435 390 470 470" fill="none" stroke="#252525" stroke-width="2.6" stroke-linecap="round"/>
+    <!-- Color Swatch Notes on Margin -->
+    <circle cx="242" cy="495" r="14" fill="#B86B4B"/>
+    <circle cx="278" cy="495" r="14" fill="#D4A383"/>
+    <circle cx="314" cy="495" r="14" fill="#252525"/>
+    <line x1="230" y1="150" x2="345" y2="150" stroke="#B86B4B" stroke-width="2" opacity="0.6"/>
+  </g>
+  <!-- Ceramic Paint Palette -->
+  <g filter="url(#cardShadow)" transform="translate(565, 385)">
+    <ellipse cx="75" cy="70" rx="85" ry="68" fill="#F8F5EF" stroke="#D5C8B6" stroke-width="2"/>
+    <circle cx="48" cy="46" r="16" fill="#B86B4B"/>
+    <circle cx="95" cy="40" r="14" fill="#D59A73"/>
+    <circle cx="114" cy="78" r="15" fill="#4B4640"/>
+    <circle cx="62" cy="96" r="18" fill="#E3CBB2"/>
+  </g>
+  <!-- Fine Artist Brushes & Charcoal Pencils -->
+  <g transform="rotate(24 140 440)">
+    <rect x="95" y="250" width="10" height="310" rx="5" fill="#6D4B38"/>
+    <rect x="95" y="220" width="10" height="34" fill="#C9C1B4"/>
+    <path d="M 95 220 Q 100 185 105 220 Z" fill="#252525"/>
+  </g>
+  <g transform="rotate(14 175 460)">
+    <rect x="145" y="265" width="8" height="295" rx="3" fill="#252525"/>
+    <polygon points="145,265 149,240 153,265" fill="#E8DFD2"/>
+    <polygon points="147,250 149,240 151,250" fill="#252525"/>
+  </g>
+</svg>

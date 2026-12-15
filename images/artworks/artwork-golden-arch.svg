@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 720" role="img" aria-label="Golden Arch minimalist architectural photography">
+  <defs>
+    <linearGradient id="skyWarm" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#E7D8C5"/>
+      <stop offset="100%" stop-color="#F6EDE1"/>
+    </linearGradient>
+    <linearGradient id="terracottaWall" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#CD8363"/>
+      <stop offset="100%" stop-color="#A65A3D"/>
+    </linearGradient>
+    <linearGradient id="shadowWall" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#7D432E"/>
+      <stop offset="100%" stop-color="#532C1E"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="720" fill="url(#skyWarm)"/>
+  <!-- Distant Courtyard Wall -->
+  <rect x="120" y="190" width="560" height="530" fill="#E6D2BC"/>
+  <!-- Dramatic Diagonal Sunlight Shadow -->
+  <polygon points="120,440 680,190 680,720 120,720" fill="#D5B89A" opacity="0.65"/>
+  <!-- Foreground Terracotta Arch -->
+  <path d="M 0 0 L 800 0 L 800 720 L 575 720 L 575 350 A 175 175 0 0 0 225 350 L 225 720 L 0 720 Z" fill="url(#terracottaWall)"/>
+  <!-- Inner Arch Depth -->
+  <path d="M 225 720 L 225 350 A 175 175 0 0 1 575 350 L 550 350 A 150 150 0 0 0 250 350 L 250 720 Z" fill="url(#shadowWall)" opacity="0.85"/>
+  <!-- Sunlit Courtyard Floor -->
+  <polygon points="225,720 250,590 550,590 575,720" fill="#EFE3D3"/>
+  <polygon points="250,590 420,590 290,720 225,720" fill="#8B4E37" opacity="0.4"/>
+</svg>

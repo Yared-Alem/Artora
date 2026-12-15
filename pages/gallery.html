@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Artwork Marketplace — ARTORA</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+</head>
+<body>
+  <header class="site-header" id="site-header">
+    <div class="container navbar">
+      <a href="../index.html" class="brand-logo"><span class="brand-logo__mark">A</span><span>ARTORA</span></a>
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="../index.html" class="nav-link">Home</a>
+        <a href="explore.html" class="nav-link">Explore</a>
+        <a href="feed.html" class="nav-link">Creative Feed</a>
+        <a href="gallery.html" class="nav-link is-active">Marketplace</a>
+        <a href="artists.html" class="nav-link">Artists</a>
+      </nav>
+      <div class="nav-actions">
+        <button type="button" class="icon-btn" id="open-cart-btn" aria-label="Open shopping cart">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path><line x1="3" y1="6" x2="21" y2="6"></line><path d="M16 10a4 4 0 0 1-8 0"></path></svg>
+          <span class="cart-badge" id="cart-badge" data-count="0">0</span>
+        </button>
+        <div class="auth-controls" id="auth-controls">
+          <a href="login.html" class="btn btn--ghost btn--sm">Login</a>
+          <a href="register.html" class="btn btn--primary btn--sm">Register</a>
+        </div>
+        <button type="button" class="icon-btn nav-toggle" id="mobile-nav-open" aria-label="Open menu">&#9776;</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="mobile-nav" id="mobile-nav" aria-hidden="true">
+    <div class="mobile-nav__backdrop" data-close-mobile-nav></div>
+    <div class="mobile-nav__panel">
+      <div class="mobile-nav__header"><span class="brand-logo"><span class="brand-logo__mark">A</span><span>ARTORA</span></span><button type="button" class="icon-btn" data-close-mobile-nav>&times;</button></div>
+      <nav class="mobile-nav__links">
+        <a href="../index.html" class="mobile-nav__link">Home</a>
+        <a href="explore.html" class="mobile-nav__link">Explore</a>
+        <a href="feed.html" class="mobile-nav__link">Creative Feed</a>
+        <a href="gallery.html" class="mobile-nav__link is-active">Marketplace</a>
+        <a href="artists.html" class="mobile-nav__link">Artists</a>
+      </nav>
+      <div class="mobile-nav__auth" id="mobile-auth-controls">
+        <a href="login.html" class="btn btn--outline btn--full">Login</a>
+        <a href="register.html" class="btn btn--primary btn--full">Register</a>
+      </div>
+    </div>
+  </div>
+
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <span class="eyebrow">Original Works &amp; Editions</span>
+        <h1 class="page-hero__title">Artwork Gallery</h1>
+        <p class="page-hero__subtitle">Filter available paintings, drawings, photography, illustrations, and digital prints.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="filter-bar">
+          <div class="filter-bar__controls">
+            <input type="search" id="gallery-search" class="form-control" style="flex: 1; min-width: 220px;" placeholder="Search artwork title or artist...">
+            <select id="gallery-availability" class="form-control">
+              <option value="all">All Availability</option>
+              <option value="available">Available Only</option>
+            </select>
+          </div>
+          <div class="filter-pills" id="gallery-category-pills">
+            <button type="button" class="filter-pill is-active" data-filter-cat="All">All</button>
+            <button type="button" class="filter-pill" data-filter-cat="Painting">Painting</button>
+            <button type="button" class="filter-pill" data-filter-cat="Pencil Drawing">Pencil Drawing</button>
+            <button type="button" class="filter-pill" data-filter-cat="Digital Art">Digital Art</button>
+            <button type="button" class="filter-pill" data-filter-cat="Graphic Design">Graphic Design</button>
+            <button type="button" class="filter-pill" data-filter-cat="Photography">Photography</button>
+            <button type="button" class="filter-pill" data-filter-cat="Illustration">Illustration</button>
+          </div>
+        </div>
+
+        <div class="artwork-grid" id="gallery-artwork-grid"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-bottom" style="padding-top: 0;">
+        <p>&copy; 2026 ARTORA &middot; <a href="../index.html">Back to Homepage</a></p>
+        <div class="footer-legal"><a href="about.html">About</a><a href="contact.html">Contact</a></div>
+      </div>
+    </div>
+  </footer>
+
+  <div class="modal" id="auth-modal" aria-hidden="true"><div class="modal__backdrop" data-close-modal="auth-modal"></div><div class="modal__dialog"><button type="button" class="modal__close" data-close-modal="auth-modal">&times;</button><h2 class="modal__title">Sign In to Continue</h2><p class="modal__subtitle" id="auth-modal-context"></p><div class="auth-tabs"><button type="button" class="auth-tab is-active" data-auth-tab="login">Login</button><button type="button" class="auth-tab" data-auth-tab="register">Register</button></div><form id="login-form" novalidate><div class="form-group"><label class="form-label" for="login-email">Email</label><input type="email" id="login-email" class="form-control" required></div><div class="form-group"><label class="form-label" for="login-password">Password</label><input type="password" id="login-password" class="form-control" required></div><p class="form-error" id="login-error"></p><button type="submit" class="btn btn--primary btn--full">Sign In &amp; Continue</button></form><form id="register-form" hidden novalidate><div class="form-group"><label class="form-label" for="register-name">Full Name</label><input type="text" id="register-name" class="form-control" required></div><div class="form-group"><label class="form-label" for="register-email">Email</label><input type="email" id="register-email" class="form-control" required></div><div class="form-group"><label class="form-label" for="register-role">Role</label><select id="register-role" class="form-control"><option value="customer">Customer</option><option value="artist">Artist (Pending Approval)</option></select></div><div class="form-group"><label class="form-label" for="register-password">Password</label><input type="password" id="register-password" class="form-control" required></div><p class="form-error" id="register-error"></p><button type="submit" class="btn btn--primary btn--full">Create Account &amp; Continue</button></form></div></div>
+  <div class="modal" id="detail-modal" aria-hidden="true"><div class="modal__backdrop" data-close-modal="detail-modal"></div><div class="modal__dialog modal__dialog--wide"><button type="button" class="modal__close" data-close-modal="detail-modal">&times;</button><div id="detail-modal-content"></div></div></div>
+  <aside class="drawer" id="cart-drawer" aria-hidden="true"><div class="drawer__backdrop" data-close-cart></div><div class="drawer__panel"><div class="drawer__header"><h2 class="font-heading">Your Art Cart</h2><button type="button" class="icon-btn" data-close-cart>&times;</button></div><div class="drawer__body" id="cart-items-container"></div><div class="drawer__footer"><div class="cart-summary-row"><span>Subtotal</span><span id="cart-subtotal">$0</span></div><button type="button" class="btn btn--primary btn--full" id="checkout-btn">Proceed to Order</button></div></div></aside>
+  <div class="toast-container" id="toast-container" aria-live="polite"></div>
+
+  <script src="../js/mock-data.js"></script>
+  <script src="../js/main.js"></script>
+  <script src="../js/navigation.js"></script>
+  <script src="../js/authentication.js"></script>
+  <script src="../js/cart.js"></script>
+  <script src="../js/feed.js"></script>
+  <script src="../js/gallery.js"></script>
+</body>
+</html>

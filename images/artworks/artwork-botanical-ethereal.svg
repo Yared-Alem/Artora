@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 720" role="img" aria-label="Botanical Ethereal illustration in warm ink and gouache">
+  <rect width="800" height="720" fill="#F6F1E7"/>
+  <!-- Soft Watercolor Background Wash -->
+  <circle cx="430" cy="340" r="230" fill="#E8D8C6" opacity="0.72"/>
+  <circle cx="320" cy="430" r="150" fill="#DFC3AE" opacity="0.5"/>
+  <circle cx="515" cy="240" r="110" fill="#D9B29A" opacity="0.45"/>
+  <!-- Organic Fig & Olive Branches -->
+  <path d="M 210 650 Q 315 470 390 320 Q 450 205 565 105" fill="none" stroke="#252525" stroke-width="4" stroke-linecap="round"/>
+  <path d="M 325 445 Q 250 375 185 335" fill="none" stroke="#252525" stroke-width="3" stroke-linecap="round"/>
+  <path d="M 390 320 Q 485 305 585 340" fill="none" stroke="#252525" stroke-width="3" stroke-linecap="round"/>
+  <path d="M 455 215 Q 395 160 365 95" fill="none" stroke="#252525" stroke-width="2.5" stroke-linecap="round"/>
+  <!-- Gouache Leaves -->
+  <ellipse cx="235" cy="368" rx="46" ry="20" transform="rotate(-24 235 368)" fill="#B86B4B" opacity="0.88"/>
+  <ellipse cx="188" cy="312" rx="38" ry="16" transform="rotate(14 188 312)" fill="#7E8268" opacity="0.85"/>
+  <ellipse cx="485" cy="320" rx="52" ry="22" transform="rotate(12 485 320)" fill="#7E8268" opacity="0.88"/>
+  <ellipse cx="568" cy="350" rx="42" ry="18" transform="rotate(-15 568 350)" fill="#B86B4B" opacity="0.82"/>
+  <ellipse cx="408" cy="148" rx="44" ry="18" transform="rotate(-58 408 148)" fill="#B86B4B" opacity="0.85"/>
+  <ellipse cx="530" cy="155" rx="48" ry="20" transform="rotate(-36 530 155)" fill="#7E8268" opacity="0.86"/>
+  <ellipse cx="322" cy="518" rx="42" ry="17" transform="rotate(28 322 518)" fill="#9E5739" opacity="0.78"/>
+  <!-- Delicate Ink Leaf Veins -->
+  <path d="M 205 380 L 265 356 M 445 312 L 525 328 M 498 178 L 562 132" stroke="#252525" stroke-width="1.5" stroke-linecap="round"/>
+  <!-- Editorial Frame Border -->
+  <rect x="44" y="44" width="712" height="632" fill="none" stroke="#252525" stroke-opacity="0.14" stroke-width="2"/>
+</svg>
