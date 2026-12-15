@@ -103,7 +103,8 @@
           <p style="font-size: var(--text-sm);">Explore original paintings, drawings, and editions to begin your collection.</p>
         </div>
       `;
-      subtotalEl.textContent = '$0';
+      subtotalEl.textContent = '0 Br';
+      if (ARTORA.i18n) ARTORA.i18n.applyTranslations();
       return;
     }
 
@@ -133,6 +134,8 @@
         saveCart(next);
       });
     });
+
+    if (ARTORA.i18n) ARTORA.i18n.applyTranslations();
   }
 
   function initCart() {
@@ -172,7 +175,7 @@
                   id: 'ORD-' + (Date.now() + idx).toString().slice(-4),
                   customerName: user.name,
                   customerEmail: user.email,
-                  artistId: art.artistId || 'elena',
+                  artistId: art.artistId || 'dawit',
                   artistName: item.artistName,
                   artworkId: item.id,
                   artworkTitle: item.title,

@@ -1,60 +1,50 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 850" role="img" aria-label="Sunlit ARTORA contemporary gallery interior">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 850" role="img" aria-label="Ethiopian contemporary art gallery interior with Tibeb artwork and Jebena">
   <defs>
     <linearGradient id="wallGrad" x1="0" y1="0" x2="1" y2="1">
       <stop offset="0%" stop-color="#F8F5EF"/>
-      <stop offset="55%" stop-color="#EDE4D6"/>
-      <stop offset="100%" stop-color="#DFD3C1"/>
+      <stop offset="60%" stop-color="#EDE3D3"/>
+      <stop offset="100%" stop-color="#DFD1BC"/>
     </linearGradient>
-    <linearGradient id="sunbeam" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.55"/>
-      <stop offset="100%" stop-color="#F8F5EF" stop-opacity="0"/>
-    </linearGradient>
-    <linearGradient id="canvasGrad" x1="0" y1="0" x2="0.8" y2="1">
-      <stop offset="0%" stop-color="#C87D5C"/>
-      <stop offset="48%" stop-color="#B86B4B"/>
-      <stop offset="100%" stop-color="#7B422D"/>
-    </linearGradient>
-    <linearGradient id="floorGrad" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#D8CCBA"/>
-      <stop offset="100%" stop-color="#C3B49E"/>
+    <linearGradient id="canvasGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#C8923E"/>
+      <stop offset="50%" stop-color="#B86B4B"/>
+      <stop offset="100%" stop-color="#6E3926"/>
     </linearGradient>
     <filter id="softShadow" x="-15%" y="-15%" width="130%" height="130%">
-      <feDropShadow dx="0" dy="18" stdDeviation="16" flood-color="#252525" flood-opacity="0.18"/>
+      <feDropShadow dx="0" dy="18" stdDeviation="16" flood-color="#252525" flood-opacity="0.2"/>
     </filter>
   </defs>
-  <!-- Gallery Wall -->
   <rect width="800" height="650" fill="url(#wallGrad)"/>
-  <!-- Floor -->
-  <rect y="650" width="800" height="200" fill="url(#floorGrad)"/>
-  <line x1="0" y1="650" x2="800" y2="650" stroke="#B7A892" stroke-width="2"/>
-  <!-- Architectural Archway Shadow -->
-  <path d="M 60 650 L 60 220 A 150 150 0 0 1 360 220 L 360 650 Z" fill="#E6DAC8" opacity="0.5"/>
-  <!-- Main Framed Artwork on Gallery Wall -->
+  <rect y="650" width="800" height="200" fill="#CEBFAA"/>
+  <line x1="0" y1="650" x2="800" y2="650" stroke="#A7957E" stroke-width="2"/>
+  <!-- Soft Lalibela Arch Alcove -->
+  <path d="M 65 650 L 65 210 A 145 145 0 0 1 355 210 L 355 650 Z" fill="#E3D6C3" opacity="0.55"/>
+  <!-- Main Framed Ethiopian Contemporary Canvas -->
   <g filter="url(#softShadow)">
-    <rect x="200" y="105" width="400" height="470" rx="4" fill="#252525"/>
-    <rect x="216" y="121" width="368" height="438" fill="#F8F5EF"/>
-    <rect x="242" y="148" width="316" height="384" fill="#EFE7DA"/>
-    <!-- Abstract Impasto Painting Inside Frame -->
-    <path d="M 242 400 Q 320 310 410 355 T 558 290 L 558 532 L 242 532 Z" fill="url(#canvasGrad)" opacity="0.92"/>
-    <circle cx="435" cy="248" r="68" fill="#D59A73" opacity="0.85"/>
-    <path d="M 270 215 C 310 165, 390 190, 385 265 C 380 330, 295 340, 270 285 Z" fill="#252525" opacity="0.86"/>
-    <path d="M 290 445 Q 390 390 520 460" fill="none" stroke="#F8F5EF" stroke-width="9" stroke-linecap="round" opacity="0.7"/>
-    <path d="M 330 230 Q 410 275 495 215" fill="none" stroke="#F8F5EF" stroke-width="5" stroke-linecap="round" opacity="0.65"/>
+    <rect x="190" y="95" width="420" height="480" rx="4" fill="#252525"/>
+    <rect x="208" y="113" width="384" height="444" fill="#F8F5EF"/>
+    <rect x="234" y="140" width="332" height="390" fill="#F2E9DA"/>
+    <!-- Tibeb Border Inside Canvas -->
+    <rect x="248" y="154" width="304" height="362" fill="none" stroke="#B86B4B" stroke-width="4" stroke-dasharray="10 6"/>
+    <!-- Central Ethiopian Meskel & Sun Motif -->
+    <circle cx="400" cy="315" r="108" fill="url(#canvasGrad)" opacity="0.92"/>
+    <polygon points="400,195 432,283 520,315 432,347 400,435 368,347 280,315 368,283" fill="#252525" opacity="0.88"/>
+    <polygon points="400,245 418,297 470,315 418,333 400,385 382,333 330,315 382,297" fill="#C8923E"/>
+    <circle cx="400" cy="315" r="24" fill="#F8F5EF"/>
+    <path d="M 260 475 L 540 475" stroke="#3D6B4B" stroke-width="8" stroke-linecap="round"/>
+    <path d="M 285 495 L 515 495" stroke="#B86B4B" stroke-width="4" stroke-linecap="round"/>
   </g>
-  <!-- Museum Wall Plaque -->
-  <rect x="625" y="455" width="44" height="28" rx="2" fill="#FFFFFF" opacity="0.85" stroke="#C5B9A7"/>
-  <!-- Gallery Travertine Bench -->
+  <!-- Carved Wood Bench -->
   <g filter="url(#softShadow)">
-    <rect x="235" y="610" width="330" height="32" rx="4" fill="#F2ECE1"/>
-    <rect x="275" y="642" width="42" height="58" fill="#E1D6C5"/>
-    <rect x="483" y="642" width="42" height="58" fill="#E1D6C5"/>
+    <rect x="235" y="610" width="330" height="30" rx="4" fill="#4A3428"/>
+    <rect x="275" y="640" width="36" height="58" fill="#3A281E"/>
+    <rect x="489" y="640" width="36" height="58" fill="#3A281E"/>
   </g>
-  <!-- Sculptural Ceramic Vase on Left -->
-  <path d="M 118 650 C 98 610, 102 560, 126 540 L 126 518 L 154 518 L 154 540 C 178 560, 182 610, 162 650 Z" fill="#B86B4B"/>
-  <path d="M 140 518 Q 125 440 88 395 M 140 518 Q 158 430 192 385 M 140 518 Q 138 425 142 365" fill="none" stroke="#4D4842" stroke-width="2.5" stroke-linecap="round"/>
-  <ellipse cx="95" cy="405" rx="14" ry="7" transform="rotate(-32 95 405)" fill="#6C735B"/>
-  <ellipse cx="182" cy="398" rx="13" ry="6" transform="rotate(28 182 398)" fill="#7E856B"/>
-  <ellipse cx="142" cy="368" rx="11" ry="6" transform="rotate(-10 142 368)" fill="#6C735B"/>
-  <!-- Warm Afternoon Sunbeam Overlay -->
-  <polygon points="0,0 440,0 760,850 180,850" fill="url(#sunbeam)"/>
+  <!-- Traditional Ethiopian Clay Jebena on Left Plinth -->
+  <rect x="92" y="545" width="96" height="105" rx="3" fill="#E9DFCF" stroke="#CFC1AD"/>
+  <circle cx="140" cy="505" r="34" fill="#2B2624"/>
+  <rect x="131" y="438" width="18" height="44" rx="4" fill="#2B2624"/>
+  <ellipse cx="140" cy="438" rx="13" ry="5" fill="#B86B4B"/>
+  <path d="M 106 495 Q 86 475 110 458" fill="none" stroke="#2B2624" stroke-width="6" stroke-linecap="round"/>
+  <path d="M 170 492 Q 186 470 165 452" fill="none" stroke="#2B2624" stroke-width="5" stroke-linecap="round"/>
 </svg>

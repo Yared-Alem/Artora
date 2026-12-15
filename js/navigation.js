@@ -138,6 +138,8 @@
           ARTORA.openArtistPreview(btn.dataset.searchArtist);
         });
       });
+
+      if (ARTORA.i18n) ARTORA.i18n.applyTranslations();
     }
 
     openSearchBtn.addEventListener('click', () => {

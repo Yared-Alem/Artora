@@ -28,9 +28,16 @@
             ? 'badge--limited'
             : 'badge--available';
 
+        const artistObj = ARTORA.data.artists[art.artistId] || {};
+        const artistAvatar = artistObj.avatar || 'images/artists/artist-default.svg';
+
         return `
           <article class="artwork-card" data-artwork-id="${escapeHtml(art.id)}">
             <div class="artwork-card__media">
+              <span class="artwork-card__artist-badge">
+                <img src="${escapeHtml(assetUrl(artistAvatar))}" alt="${escapeHtml(art.artistName)}">
+                <span>${escapeHtml(art.artistName)}</span>
+              </span>
               <img src="${escapeHtml(assetUrl(art.image))}" alt="${escapeHtml(art.title)}">
               <button type="button" class="artwork-card__save" data-save-artwork="${escapeHtml(art.id)}" aria-label="Save ${escapeHtml(art.title)}">&#9825;</button>
             </div>
@@ -58,6 +65,9 @@
         `;
       })
       .join('');
+
+    if (ARTORA.initArtistShowcases) ARTORA.initArtistShowcases();
+    if (ARTORA.i18n) ARTORA.i18n.applyTranslations();
   }
 
   function initArtworkFilterPage(gridId, searchId, pillsId, availabilitySelectId) {
@@ -138,8 +148,12 @@
 
       grid.innerHTML = list
         .map((artist) => {
-          const thumbs = artist.portfolio
-            .map((src, i) => `<div class="artist-card__thumb"><img src="${escapeHtml(assetUrl(src))}" alt="${escapeHtml(artist.name)} work ${i + 1}"></div>`)
+          const portfolio = (artist.portfolio && artist.portfolio.length ? artist.portfolio : ['images/banners/hero-gallery.svg']).slice(0, 4);
+          const slides = portfolio
+            .map((src, i) => `<img src="${escapeHtml(assetUrl(src))}" alt="${escapeHtml(artist.name)} showcase ${i + 1}" class="artist-card__slide ${i === 0 ? 'is-active' : ''}">`)
+            .join('');
+          const thumbs = portfolio
+            .map((src, i) => `<div class="artist-card__thumb ${i === 0 ? 'is-active' : ''}"><img src="${escapeHtml(assetUrl(src))}" alt="${escapeHtml(artist.name)} work ${i + 1}"></div>`)
             .join('');
 
           return `
@@ -152,6 +166,10 @@
                   <div class="artist-card__location">${escapeHtml(artist.location)}</div>
                 </div>
               </div>
+              <div class="artist-card__showcase">
+                ${slides}
+                <span class="artist-card__slide-counter">1 / ${portfolio.length}</span>
+              </div>
               <div class="artist-card__portfolio">${thumbs}</div>
               <p class="artist-card__bio">${escapeHtml(artist.bio)}</p>
               <a href="artist-profile.html?id=${escapeHtml(artist.id)}" class="btn btn--outline btn--full btn--sm">View Profile</a>
@@ -159,6 +177,8 @@
           `;
         })
         .join('');
+      if (ARTORA.initArtistShowcases) ARTORA.initArtistShowcases();
+      if (ARTORA.i18n) ARTORA.i18n.applyTranslations();
     }
 
     [searchInput, specialtySelect, locationSelect].forEach((el) => {
@@ -175,14 +195,16 @@
     if (!headerEl || !worksGrid) return;
 
     const params = new URLSearchParams(window.location.search);
-    const artistId = params.get('id') || 'elena';
+    const artistId = params.get('id') || 'dawit';
     const artist = ARTORA.data.artists[artistId] || Object.values(ARTORA.data.artists)[0];
     const { escapeHtml, assetUrl } = ARTORA.utils;
 
-    const coverImage = artist.portfolio[0] || 'images/banners/hero-gallery.svg';
+    const portfolioSlides = (artist.portfolio && artist.portfolio.length ? artist.portfolio : ['images/banners/hero-gallery.svg'])
+      .map((src, i) => `<img src="${escapeHtml(assetUrl(src))}" alt="${escapeHtml(artist.name)} studio cover ${i + 1}" class="artist-card__slide ${i === 0 ? 'is-active' : ''}">`)
+      .join('');
     headerEl.innerHTML = `
-      <div class="profile-banner">
-        <img src="${escapeHtml(assetUrl(coverImage))}" alt="${escapeHtml(artist.name)} studio cover">
+      <div class="profile-banner" data-artist-showcase="true">
+        ${portfolioSlides}
       </div>
       <div class="profile-header-card">
         <div class="profile-header-card__identity">
@@ -218,6 +240,8 @@
     const heading = document.getElementById('artist-works-heading');
     if (heading) heading.textContent = `Artworks by ${artist.name}`;
     renderArtworkCards(worksGrid, artistWorks);
+    if (ARTORA.initArtistShowcases) ARTORA.initArtistShowcases();
+    if (ARTORA.i18n) ARTORA.i18n.applyTranslations();
   }
 
   function initArtworkDetailsPage() {
@@ -275,6 +299,8 @@
         </div>
       </div>
     `;
+    if (ARTORA.initArtistShowcases) ARTORA.initArtistShowcases();
+    if (ARTORA.i18n) ARTORA.i18n.applyTranslations();
   }
 
   document.addEventListener('DOMContentLoaded', () => {

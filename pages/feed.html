@@ -4,10 +4,11 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Creative Social Feed — ARTORA</title>
+  <link rel="icon" type="image/png" href="../images/banners/artora-emblem.png">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Ethiopic:wght@400;500;600&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
 
   <link rel="stylesheet" href="../css/style.css">
   <link rel="stylesheet" href="../css/components.css">
@@ -16,7 +17,7 @@
 <body>
   <header class="site-header" id="site-header">
     <div class="container navbar">
-      <a href="../index.html" class="brand-logo"><span class="brand-logo__mark">A</span><span>ARTORA</span></a>
+      <a href="../index.html" class="brand-logo" aria-label="ARTORA Home"><img src="../images/banners/artora-nav-logo.png" alt="ARTORA" class="brand-logo__img"></a>
       <nav class="nav-links" aria-label="Primary Navigation">
         <a href="../index.html" class="nav-link">Home</a>
         <a href="explore.html" class="nav-link">Explore</a>
@@ -41,7 +42,7 @@
   <div class="mobile-nav" id="mobile-nav" aria-hidden="true">
     <div class="mobile-nav__backdrop" data-close-mobile-nav></div>
     <div class="mobile-nav__panel">
-      <div class="mobile-nav__header"><span class="brand-logo"><span class="brand-logo__mark">A</span><span>ARTORA</span></span><button type="button" class="icon-btn" data-close-mobile-nav>&times;</button></div>
+      <div class="mobile-nav__header"><span class="brand-logo"><img src="../images/banners/artora-nav-logo.png" alt="ARTORA" class="brand-logo__img"></span><button type="button" class="icon-btn" data-close-mobile-nav>&times;</button></div>
       <nav class="mobile-nav__links">
         <a href="../index.html" class="mobile-nav__link">Home</a>
         <a href="explore.html" class="mobile-nav__link">Explore</a>
@@ -70,28 +71,28 @@
         <div class="feed-grid">
           <article class="feed-card" data-post-id="post-1">
             <header class="feed-card__header">
-              <div class="feed-card__author"><img src="../images/artists/artist-elena.svg" alt="Elena Rostova" class="feed-card__avatar"><div><span class="feed-card__author-name">Elena Rostova</span><span class="feed-card__meta">Florence, Italy &middot; Multi-Photo Post</span></div></div>
-              <a href="artist-profile.html?id=elena" class="feed-card__profile-link">View Profile</a>
+              <div class="feed-card__author"><img src="../images/artists/artist-elena.svg" alt="Dawit Tadesse" class="feed-card__avatar"><div><span class="feed-card__author-name">Dawit Tadesse</span><span class="feed-card__meta">Addis Ababa, Ethiopia &middot; Multi-Photo Post</span></div></div>
+              <a href="artist-profile.html?id=dawit" class="feed-card__profile-link">View Profile</a>
             </header>
             <div class="feed-card__media" data-carousel='["../images/artworks/artwork-terracotta-dawn.jpg","../images/artworks/artwork-botanical-ethereal.svg","../images/banners/hero-gallery.svg"]'>
-              <img src="../images/artworks/artwork-terracotta-dawn.jpg" alt="Terracotta Dawn" data-carousel-img>
+              <img src="../images/artworks/artwork-terracotta-dawn.jpg" alt="Entoto Terracotta Dawn" data-carousel-img>
               <button type="button" class="carousel-btn carousel-btn--prev" data-carousel-prev aria-label="Previous photo">&lsaquo;</button>
               <button type="button" class="carousel-btn carousel-btn--next" data-carousel-next aria-label="Next photo">&rsaquo;</button>
               <div class="carousel-dots" data-carousel-dots></div>
               <div class="feed-card__badges"><span class="badge badge--sale">Available for Sale</span></div>
             </div>
             <div class="feed-card__body">
-              <div class="feed-card__actions"><div class="feed-card__social-btns"><button type="button" class="social-action" data-like-btn="post-1">&#9825; <span data-like-count="post-1">184</span></button><button type="button" class="social-action" data-comment-btn="post-1">&#128172; <span data-comment-count="post-1">18</span></button><button type="button" class="social-action" data-share-btn="post-1">Share</button><button type="button" class="social-action" data-report-post="Terracotta Dawn">Report</button></div></div>
-              <p class="feed-card__caption"><strong>Elena Rostova</strong> Final palette-knife layers on <em>Terracotta Dawn</em>.</p>
-              <div class="feed-card__comments-preview" id="comments-preview-post-1">Latest comment: &ldquo;The warm impasto texture feels luminous.&rdquo; &mdash; Clara M.</div>
-              <div class="feed-card__footer"><span class="feed-card__price">$680</span><button type="button" class="btn btn--primary btn--sm" data-order-artwork="art-1">Order This Artwork</button></div>
+              <div class="feed-card__actions"><div class="feed-card__social-btns"><button type="button" class="social-action" data-like-btn="post-1">&#9825; <span data-like-count="post-1">184</span></button><button type="button" class="social-action" data-comment-btn="post-1">&#128172; <span data-comment-count="post-1">18</span></button><button type="button" class="social-action" data-share-btn="post-1">Share</button><button type="button" class="social-action" data-report-post="Entoto Terracotta Dawn">Report</button></div></div>
+              <p class="feed-card__caption" data-i18n-html="feed_cap_1"><strong>Dawit Tadesse</strong> Final palette-knife layers on <em>Entoto Terracotta Dawn</em>.</p>
+              <div class="feed-card__comments-preview" id="comments-preview-post-1">Latest comment: &ldquo;The warm impasto texture feels luminous.&rdquo; &mdash; Rahel T.</div>
+              <div class="feed-card__footer"><span class="feed-card__price">6,800 Br</span><button type="button" class="btn btn--primary btn--sm" data-order-artwork="art-1">Order This Artwork</button></div>
             </div>
           </article>
 
           <article class="feed-card" data-post-id="post-2">
             <header class="feed-card__header">
-              <div class="feed-card__author"><img src="../images/artists/artist-marcus.svg" alt="Marcus Vance" class="feed-card__avatar"><div><span class="feed-card__author-name">Marcus Vance</span><span class="feed-card__meta">London, UK</span></div></div>
-              <button type="button" class="feed-card__profile-link" data-view-artist="marcus">View Profile</button>
+              <div class="feed-card__author"><img src="../images/artists/artist-marcus.svg" alt="Biniam Alemu" class="feed-card__avatar"><div><span class="feed-card__author-name">Biniam Alemu</span><span class="feed-card__meta">Gondar, Ethiopia</span></div></div>
+              <a href="artist-profile.html?id=biniam" class="feed-card__profile-link">View Profile</a>
             </header>
             <div class="feed-card__media">
               <img src="../images/artworks/artwork-solitude-charcoal.jpg" alt="Charcoal Timelapse">
@@ -99,43 +100,43 @@
             </div>
             <div class="feed-card__body">
               <div class="feed-card__actions"><div class="feed-card__social-btns"><button type="button" class="social-action" data-like-btn="post-2">&#9825; <span data-like-count="post-2">246</span></button><button type="button" class="social-action" data-comment-btn="post-2">&#128172; <span data-comment-count="post-2">29</span></button><button type="button" class="social-action" data-share-btn="post-2">Share</button><button type="button" class="social-action" data-report-post="Charcoal Lighting Study">Report</button></div></div>
-              <p class="feed-card__caption"><strong>Marcus Vance</strong> Evening charcoal lighting study in progress.</p>
-              <div class="feed-card__comments-preview" id="comments-preview-post-2">Latest comment: &ldquo;Remarkable shading control.&rdquo; &mdash; Julian K.</div>
-              <div class="feed-card__footer"><span class="feed-card__meta">Showcase Only</span><button type="button" class="btn btn--outline btn--sm" data-view-artist="marcus">Artist Studio</button></div>
+              <p class="feed-card__caption" data-i18n-html="feed_cap_2"><strong>Biniam Alemu</strong> Evening charcoal portrait study in progress.</p>
+              <div class="feed-card__comments-preview" id="comments-preview-post-2">Latest comment: &ldquo;Remarkable shading control.&rdquo; &mdash; Solomon G.</div>
+              <div class="feed-card__footer"><span class="feed-card__meta">Showcase Only</span><a href="artist-profile.html?id=biniam" class="btn btn--outline btn--sm">Artist Studio</a></div>
             </div>
           </article>
 
           <article class="feed-card" data-post-id="post-3">
             <header class="feed-card__header">
-              <div class="feed-card__author"><img src="../images/artists/artist-sora.svg" alt="Sora Takahashi" class="feed-card__avatar"><div><span class="feed-card__author-name">Sora Takahashi</span><span class="feed-card__meta">Tokyo, Japan</span></div></div>
-              <button type="button" class="feed-card__profile-link" data-view-artist="sora">View Profile</button>
+              <div class="feed-card__author"><img src="../images/artists/artist-sora.svg" alt="Mekdes Haile" class="feed-card__avatar"><div><span class="feed-card__author-name">Mekdes Haile</span><span class="feed-card__meta">Addis Ababa, Ethiopia</span></div></div>
+              <a href="artist-profile.html?id=mekdes" class="feed-card__profile-link">View Profile</a>
             </header>
             <div class="feed-card__media">
-              <img src="../images/artworks/artwork-dreamscape-digital.svg" alt="Dreamscape Monoliths">
+              <img src="../images/artworks/artwork-dreamscape-digital.svg" alt="Axumite Horizon">
               <div class="feed-card__badges"><span class="badge badge--sale">Available for Sale</span></div>
             </div>
             <div class="feed-card__body">
-              <div class="feed-card__actions"><div class="feed-card__social-btns"><button type="button" class="social-action" data-like-btn="post-3">&#9825; <span data-like-count="post-3">319</span></button><button type="button" class="social-action" data-comment-btn="post-3">&#128172; <span data-comment-count="post-3">41</span></button><button type="button" class="social-action" data-share-btn="post-3">Share</button><button type="button" class="social-action" data-report-post="Dreamscape Monoliths">Report</button></div></div>
-              <p class="feed-card__caption"><strong>Sora Takahashi</strong> Signed archival gicl&eacute;e edition of 15 for <em>Dreamscape Monoliths</em>.</p>
-              <div class="feed-card__comments-preview" id="comments-preview-post-3">Latest comment: &ldquo;Love the copper horizon balance.&rdquo; &mdash; Nadia R.</div>
-              <div class="feed-card__footer"><span class="feed-card__price">$290</span><button type="button" class="btn btn--primary btn--sm" data-order-artwork="art-5">Order This Artwork</button></div>
+              <div class="feed-card__actions"><div class="feed-card__social-btns"><button type="button" class="social-action" data-like-btn="post-3">&#9825; <span data-like-count="post-3">319</span></button><button type="button" class="social-action" data-comment-btn="post-3">&#128172; <span data-comment-count="post-3">41</span></button><button type="button" class="social-action" data-share-btn="post-3">Share</button><button type="button" class="social-action" data-report-post="Axumite Horizon">Report</button></div></div>
+              <p class="feed-card__caption" data-i18n-html="feed_cap_3"><strong>Mekdes Haile</strong> Signed archival print edition of 15 for <em>Axumite Horizon</em>.</p>
+              <div class="feed-card__comments-preview" id="comments-preview-post-3">Latest comment: &ldquo;Love the Simien ridge light.&rdquo; &mdash; Selamawit B.</div>
+              <div class="feed-card__footer"><span class="feed-card__price">2,900 Br</span><button type="button" class="btn btn--primary btn--sm" data-order-artwork="art-5">Order This Artwork</button></div>
             </div>
           </article>
 
           <article class="feed-card" data-post-id="post-4">
             <header class="feed-card__header">
-              <div class="feed-card__author"><img src="../images/artists/artist-mateo.svg" alt="Mateo Alverez" class="feed-card__avatar"><div><span class="feed-card__author-name">Mateo Alverez</span><span class="feed-card__meta">Seville, Spain</span></div></div>
-              <button type="button" class="feed-card__profile-link" data-view-artist="mateo">View Profile</button>
+              <div class="feed-card__author"><img src="../images/artists/artist-mateo.svg" alt="Yohannes Kebede" class="feed-card__avatar"><div><span class="feed-card__author-name">Yohannes Kebede</span><span class="feed-card__meta">Lalibela, Ethiopia</span></div></div>
+              <a href="artist-profile.html?id=yohannes" class="feed-card__profile-link">View Profile</a>
             </header>
             <div class="feed-card__media">
-              <img src="../images/artworks/artwork-golden-arch.svg" alt="Golden Archway">
+              <img src="../images/artworks/artwork-golden-arch.svg" alt="Lalibela Stone Light">
               <div class="feed-card__badges"><span class="badge badge--sale">Available for Sale</span></div>
             </div>
             <div class="feed-card__body">
-              <div class="feed-card__actions"><div class="feed-card__social-btns"><button type="button" class="social-action" data-like-btn="post-4">&#9825; <span data-like-count="post-4">152</span></button><button type="button" class="social-action" data-comment-btn="post-4">&#128172; <span data-comment-count="post-4">11</span></button><button type="button" class="social-action" data-share-btn="post-4">Share</button><button type="button" class="social-action" data-report-post="Golden Archway">Report</button></div></div>
-              <p class="feed-card__caption"><strong>Mateo Alverez</strong> Golden hour shadow lines in Seville. Medium-format print edition.</p>
-              <div class="feed-card__comments-preview" id="comments-preview-post-4">Latest comment: &ldquo;Incredible stillness.&rdquo; &mdash; Amir H.</div>
-              <div class="feed-card__footer"><span class="feed-card__price">$350</span><button type="button" class="btn btn--primary btn--sm" data-order-artwork="art-4">Order This Artwork</button></div>
+              <div class="feed-card__actions"><div class="feed-card__social-btns"><button type="button" class="social-action" data-like-btn="post-4">&#9825; <span data-like-count="post-4">152</span></button><button type="button" class="social-action" data-comment-btn="post-4">&#128172; <span data-comment-count="post-4">11</span></button><button type="button" class="social-action" data-share-btn="post-4">Share</button><button type="button" class="social-action" data-report-post="Lalibela Stone Light">Report</button></div></div>
+              <p class="feed-card__caption" data-i18n-html="feed_cap_4"><strong>Yohannes Kebede</strong> Golden hour stone geometry in Lalibela. Medium-format print edition.</p>
+              <div class="feed-card__comments-preview" id="comments-preview-post-4">Latest comment: &ldquo;Incredible stillness.&rdquo; &mdash; Dawit T.</div>
+              <div class="feed-card__footer"><span class="feed-card__price">3,500 Br</span><button type="button" class="btn btn--primary btn--sm" data-order-artwork="art-4">Order This Artwork</button></div>
             </div>
           </article>
         </div>
@@ -146,7 +147,7 @@
   <footer class="site-footer">
     <div class="container">
       <div class="footer-bottom" style="padding-top: 0;">
-        <p>&copy; 2026 ARTORA &middot; <a href="../index.html">Back to Homepage</a></p>
+        <p data-i18n-html="footer_mini_copy_html">&copy; 2026 ARTORA &middot; <a href="../index.html">Back to Homepage</a></p>
         <div class="footer-legal"><a href="about.html">About</a><a href="contact.html">Contact</a></div>
       </div>
     </div>
@@ -155,7 +156,7 @@
   <div class="modal" id="auth-modal" aria-hidden="true"><div class="modal__backdrop" data-close-modal="auth-modal"></div><div class="modal__dialog"><button type="button" class="modal__close" data-close-modal="auth-modal">&times;</button><h2 class="modal__title">Sign In to Continue</h2><p class="modal__subtitle" id="auth-modal-context"></p><div class="auth-tabs"><button type="button" class="auth-tab is-active" data-auth-tab="login">Login</button><button type="button" class="auth-tab" data-auth-tab="register">Register</button></div><form id="login-form" novalidate><div class="form-group"><label class="form-label" for="login-email">Email</label><input type="email" id="login-email" class="form-control" required></div><div class="form-group"><label class="form-label" for="login-password">Password</label><input type="password" id="login-password" class="form-control" required></div><p class="form-error" id="login-error"></p><button type="submit" class="btn btn--primary btn--full">Sign In &amp; Continue</button></form><form id="register-form" hidden novalidate><div class="form-group"><label class="form-label" for="register-name">Full Name</label><input type="text" id="register-name" class="form-control" required></div><div class="form-group"><label class="form-label" for="register-email">Email</label><input type="email" id="register-email" class="form-control" required></div><div class="form-group"><label class="form-label" for="register-role">Role</label><select id="register-role" class="form-control"><option value="customer">Customer</option><option value="artist">Artist (Pending Approval)</option></select></div><div class="form-group"><label class="form-label" for="register-password">Password</label><input type="password" id="register-password" class="form-control" required></div><p class="form-error" id="register-error"></p><button type="submit" class="btn btn--primary btn--full">Create Account &amp; Continue</button></form></div></div>
   <div class="modal" id="detail-modal" aria-hidden="true"><div class="modal__backdrop" data-close-modal="detail-modal"></div><div class="modal__dialog modal__dialog--wide"><button type="button" class="modal__close" data-close-modal="detail-modal">&times;</button><div id="detail-modal-content"></div></div></div>
   <div class="modal" id="comment-modal" aria-hidden="true"><div class="modal__backdrop" data-close-modal="comment-modal"></div><div class="modal__dialog"><button type="button" class="modal__close" data-close-modal="comment-modal">&times;</button><h2 class="modal__title">Add a Comment</h2><form id="comment-form"><div class="form-group"><label class="form-label" for="comment-text">Comment</label><textarea id="comment-text" rows="3" class="form-control" required></textarea></div><button type="submit" class="btn btn--primary btn--full">Post Comment</button></form></div></div>
-  <aside class="drawer" id="cart-drawer" aria-hidden="true"><div class="drawer__backdrop" data-close-cart></div><div class="drawer__panel"><div class="drawer__header"><h2 class="font-heading">Your Art Cart</h2><button type="button" class="icon-btn" data-close-cart>&times;</button></div><div class="drawer__body" id="cart-items-container"></div><div class="drawer__footer"><div class="cart-summary-row"><span>Subtotal</span><span id="cart-subtotal">$0</span></div><button type="button" class="btn btn--primary btn--full" id="checkout-btn">Proceed to Order</button></div></div></aside>
+  <aside class="drawer" id="cart-drawer" aria-hidden="true"><div class="drawer__backdrop" data-close-cart></div><div class="drawer__panel"><div class="drawer__header"><h2 class="font-heading">Your Art Cart</h2><button type="button" class="icon-btn" data-close-cart>&times;</button></div><div class="drawer__body" id="cart-items-container"></div><div class="drawer__footer"><div class="cart-summary-row"><span>Subtotal</span><span id="cart-subtotal">0 Br</span></div><button type="button" class="btn btn--primary btn--full" id="checkout-btn">Proceed to Order</button></div></div></aside>
   <div class="toast-container" id="toast-container" aria-live="polite"></div>
 
   <script src="../js/mock-data.js"></script>
@@ -164,5 +165,6 @@
   <script src="../js/authentication.js"></script>
   <script src="../js/cart.js"></script>
   <script src="../js/feed.js"></script>
+  <script src="../js/i18n.js"></script>
 </body>
 </html>

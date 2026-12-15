@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" role="img" aria-label="New ARTORA artist default avatar">
+  <rect width="400" height="400" fill="#E8DFD2"/>
+  <polygon points="200,32 368,200 200,368 32,200" fill="none" stroke="#C8923E" stroke-width="6" opacity="0.55"/>
+  <circle cx="200" cy="160" r="56" fill="#B86B4B"/>
+  <path d="M 96 360 C 106 280, 148 250, 200 250 C 252 250, 294 280, 304 360 Z" fill="#252525"/>
+</svg>

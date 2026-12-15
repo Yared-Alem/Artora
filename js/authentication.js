@@ -170,6 +170,8 @@
         `;
       }
     }
+
+    if (ARTORA.i18n) ARTORA.i18n.applyTranslations();
   }
 
   function initAuthForms() {
@@ -263,6 +265,9 @@
           return;
         }
 
+        const newUserId = 'acc-' + Date.now();
+        const username = email.split('@')[0].toLowerCase();
+
         if (safeRole === 'artist' && ARTORA.store) {
           const apps = ARTORA.store.getApplications();
           apps.unshift({
@@ -270,7 +275,7 @@
             name,
             email,
             specialty: 'Pending Profile Setup',
-            location: 'New Applicant',
+            location: 'Addis Ababa, Ethiopia',
             status: 'pending'
           });
           ARTORA.store.saveApplications(apps);
@@ -279,8 +284,8 @@
         if (ARTORA.store) {
           const accounts = ARTORA.store.getAccounts();
           accounts.unshift({
-            id: 'acc-' + Date.now(),
-            username: email.split('@')[0].toLowerCase(),
+            id: newUserId,
+            username,
             name,
             email,
             password,
@@ -292,7 +297,8 @@
 
         const regRedirect = registerForm.dataset.redirect ? 'dashboard' : false;
         completeAuthentication({
-          id: 'demo-' + Date.now(),
+          id: newUserId,
+          username,
           name,
           email,
           role: safeRole,
@@ -316,9 +322,9 @@
       btn.addEventListener('click', () => {
         const role = btn.dataset.demoRole;
         const presets = {
-          customer: { id: 'demo-cust', name: 'Clara Moreau', email: 'clara@artora.art', role: 'customer', status: 'active' },
-          artist: { id: 'demo-art', name: 'Elena Rostova', email: 'elena@artora.art', role: 'artist', status: 'active' },
-          admin: { id: 'demo-adm', name: 'ARTORA Admin', email: 'admin@artora.art', role: 'admin', status: 'active' }
+          customer: { id: 'acc-1', username: 'rahel', name: 'Rahel Tesfaye', email: 'rahel@artora.art', role: 'customer', status: 'active' },
+          artist: { id: 'acc-2', username: 'dawit', name: 'Dawit Tadesse', email: 'dawit@artora.art', role: 'artist', status: 'active' },
+          admin: { id: 'acc-admin', username: 'admin', name: 'ARTORA Admin', email: 'admin@artora.art', role: 'admin', status: 'active' }
         };
         const chosen = presets[role];
         if (!chosen) return;

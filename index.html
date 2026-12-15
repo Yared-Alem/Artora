@@ -5,10 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="ARTORA — Discover Artists. Explore Creativity. Own Art.">
   <title>ARTORA — Creative Social Marketplace</title>
+  <link rel="icon" type="image/png" href="images/banners/artora-emblem.png">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Ethiopic:wght@400;500;600&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
 
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/components.css">
@@ -19,8 +20,7 @@
   <header class="site-header" id="site-header">
     <div class="container navbar">
       <a href="index.html" class="brand-logo" aria-label="ARTORA Home">
-        <span class="brand-logo__mark" aria-hidden="true">A</span>
-        <span>ARTORA</span>
+        <img src="images/banners/artora-nav-logo.png" alt="ARTORA" class="brand-logo__img">
       </a>
 
       <nav class="nav-links" aria-label="Primary Navigation">
@@ -69,7 +69,7 @@
     <div class="mobile-nav__backdrop" data-close-mobile-nav></div>
     <div class="mobile-nav__panel" role="dialog" aria-label="Mobile Navigation">
       <div class="mobile-nav__header">
-        <span class="brand-logo"><span class="brand-logo__mark">A</span><span>ARTORA</span></span>
+        <span class="brand-logo"><img src="images/banners/artora-nav-logo.png" alt="ARTORA" class="brand-logo__img"></span>
         <button type="button" class="icon-btn" data-close-mobile-nav aria-label="Close navigation menu">&times;</button>
       </div>
       <nav class="mobile-nav__links" aria-label="Mobile Links">
@@ -92,10 +92,10 @@
     <section class="hero">
       <div class="container hero__grid">
         <div class="hero__content">
-          <span class="eyebrow">Curated Creative Marketplace</span>
-          <h1 class="hero__title">Discover Art. Meet Artists. <em>Inspire Creativity.</em></h1>
-          <p class="hero__description">
-            Explore original artwork, discover talented creators, and find something extraordinary.
+          <span class="eyebrow" data-i18n="hero_eyebrow">Ethiopian Creative Marketplace</span>
+          <h1 class="hero__title" data-i18n-html="hero_title_html">Discover Art. Meet Artists. <em>Inspire Creativity.</em></h1>
+          <p class="hero__description" data-i18n="hero_desc">
+            Explore original Ethiopian &amp; contemporary artwork, discover talented creators from Addis Ababa to Lalibela, and find something extraordinary.
           </p>
           <div class="hero__actions">
             <a href="pages/gallery.html" class="btn btn--primary">Explore Artwork</a>
@@ -111,14 +111,14 @@
         <div class="hero__visual">
           <div class="hero__frame">
             <!-- ADD YOUR HERO IMAGE: place your image in images/banners/ and update src -->
-            <img src="images/banners/hero-gallery.svg" alt="ARTORA sunlit contemporary gallery interior">
+            <img src="images/banners/hero-gallery.svg" alt="ARTORA sunlit Ethiopian contemporary gallery interior">
           </div>
           <div class="hero__spotlight">
-            <img src="images/artists/artist-elena.svg" alt="Elena Rostova" class="hero__spotlight-avatar">
+            <img src="images/artists/artist-elena.svg" alt="Dawit Tadesse" class="hero__spotlight-avatar">
             <div>
               <span class="hero__spotlight-tag">Featured Piece</span>
-              <div class="hero__spotlight-title">Terracotta Dawn</div>
-              <div class="hero__spotlight-artist">by Elena Rostova &middot; $680</div>
+              <div class="hero__spotlight-title">Entoto Terracotta Dawn</div>
+              <div class="hero__spotlight-artist"><span>by Dawit Tadesse</span> &middot; <span>6,800 Br</span></div>
             </div>
           </div>
         </div>
@@ -131,8 +131,8 @@
         <div class="section-header">
           <div class="section-header__copy">
             <span class="eyebrow">Mediums &amp; Disciplines</span>
-            <h2 class="section-title" id="categories-heading">Creative Categories</h2>
-            <p class="section-subtitle">Choose a medium to browse curated artwork and creators.</p>
+            <h2 class="section-title" id="categories-heading" data-i18n="cat_heading">Creative Categories</h2>
+            <p class="section-subtitle" data-i18n="cat_subtitle">Choose a medium to browse curated artwork and creators.</p>
           </div>
           <a href="pages/explore.html" class="section-link">Explore All Mediums &rarr;</a>
         </div>
@@ -172,8 +172,8 @@
         <div class="section-header">
           <div class="section-header__copy">
             <span class="eyebrow">Behind The Canvas</span>
-            <h2 class="section-title" id="feed-heading">Featured Creative Feed</h2>
-            <p class="section-subtitle">Recent studio photos, process videos, and collectible releases.</p>
+            <h2 class="section-title" id="feed-heading" data-i18n="feed_heading">Featured Creative Feed</h2>
+            <p class="section-subtitle" data-i18n="feed_subtitle">Recent studio photos, process videos, and collectible releases.</p>
           </div>
           <a href="pages/feed.html" class="section-link">Open Full Feed &rarr;</a>
         </div>
@@ -182,14 +182,14 @@
           <article class="feed-card" data-post-id="post-1">
             <header class="feed-card__header">
               <div class="feed-card__author">
-                <img src="images/artists/artist-elena.svg" alt="Elena Rostova" class="feed-card__avatar">
-                <div><span class="feed-card__author-name">Elena Rostova</span><span class="feed-card__meta">Florence, Italy</span></div>
+                <img src="images/artists/artist-elena.svg" alt="Dawit Tadesse" class="feed-card__avatar">
+                <div><span class="feed-card__author-name">Dawit Tadesse</span><span class="feed-card__meta">Addis Ababa, Ethiopia</span></div>
               </div>
-              <button type="button" class="feed-card__profile-link" data-view-artist="elena">View Profile</button>
+              <button type="button" class="feed-card__profile-link" data-view-artist="dawit">View Profile</button>
             </header>
             <div class="feed-card__media">
               <!-- ADD YOUR IMAGE: images/artworks/your-image.jpg -->
-              <img src="images/artworks/artwork-terracotta-dawn.jpg" alt="Terracotta Dawn painting">
+              <img src="images/artworks/artwork-terracotta-dawn.jpg" alt="Entoto Terracotta Dawn painting">
               <div class="feed-card__badges"><span class="badge badge--sale">Available for Sale</span></div>
             </div>
             <div class="feed-card__body">
@@ -200,9 +200,9 @@
                   <button type="button" class="social-action" data-share-btn="post-1">Share</button>
                 </div>
               </div>
-              <p class="feed-card__caption"><strong>Elena Rostova</strong> Final layers on <em>Terracotta Dawn</em> (oil on linen).</p>
+              <p class="feed-card__caption" data-i18n-html="feed_cap_1"><strong>Dawit Tadesse</strong> Final layers on <em>Entoto Terracotta Dawn</em> (oil on Ethiopian linen).</p>
               <div class="feed-card__footer">
-                <span class="feed-card__price">$680</span>
+                <span class="feed-card__price">6,800 Br</span>
                 <button type="button" class="btn btn--primary btn--sm" data-order-artwork="art-1">Order This Artwork</button>
               </div>
             </div>
@@ -211,10 +211,10 @@
           <article class="feed-card" data-post-id="post-2">
             <header class="feed-card__header">
               <div class="feed-card__author">
-                <img src="images/artists/artist-marcus.svg" alt="Marcus Vance" class="feed-card__avatar">
-                <div><span class="feed-card__author-name">Marcus Vance</span><span class="feed-card__meta">London, UK</span></div>
+                <img src="images/artists/artist-marcus.svg" alt="Biniam Alemu" class="feed-card__avatar">
+                <div><span class="feed-card__author-name">Biniam Alemu</span><span class="feed-card__meta">Gondar, Ethiopia</span></div>
               </div>
-              <button type="button" class="feed-card__profile-link" data-view-artist="marcus">View Profile</button>
+              <button type="button" class="feed-card__profile-link" data-view-artist="biniam">View Profile</button>
             </header>
             <div class="feed-card__media">
               <!-- ADD YOUR IMAGE: images/artworks/your-image.jpg -->
@@ -232,7 +232,7 @@
                   <button type="button" class="social-action" data-share-btn="post-2">Share</button>
                 </div>
               </div>
-              <p class="feed-card__caption"><strong>Marcus Vance</strong> Evening charcoal lighting study in progress.</p>
+              <p class="feed-card__caption" data-i18n-html="feed_cap_2"><strong>Biniam Alemu</strong> Evening charcoal portrait study in progress.</p>
               <div class="feed-card__footer">
                 <span class="feed-card__meta">Showcase Only</span>
                 <a href="pages/feed.html" class="btn btn--outline btn--sm">View in Feed</a>
@@ -243,14 +243,14 @@
           <article class="feed-card" data-post-id="post-3">
             <header class="feed-card__header">
               <div class="feed-card__author">
-                <img src="images/artists/artist-sora.svg" alt="Sora Takahashi" class="feed-card__avatar">
-                <div><span class="feed-card__author-name">Sora Takahashi</span><span class="feed-card__meta">Tokyo, Japan</span></div>
+                <img src="images/artists/artist-sora.svg" alt="Mekdes Haile" class="feed-card__avatar">
+                <div><span class="feed-card__author-name">Mekdes Haile</span><span class="feed-card__meta">Addis Ababa, Ethiopia</span></div>
               </div>
-              <button type="button" class="feed-card__profile-link" data-view-artist="sora">View Profile</button>
+              <button type="button" class="feed-card__profile-link" data-view-artist="mekdes">View Profile</button>
             </header>
             <div class="feed-card__media">
               <!-- ADD YOUR IMAGE: images/artworks/your-image.jpg -->
-              <img src="images/artworks/artwork-dreamscape-digital.svg" alt="Dreamscape Monoliths">
+              <img src="images/artworks/artwork-dreamscape-digital.svg" alt="Axumite Horizon">
               <div class="feed-card__badges"><span class="badge badge--sale">Available for Sale</span></div>
             </div>
             <div class="feed-card__body">
@@ -261,9 +261,9 @@
                   <button type="button" class="social-action" data-share-btn="post-3">Share</button>
                 </div>
               </div>
-              <p class="feed-card__caption"><strong>Sora Takahashi</strong> Signed gicl&eacute;e edition for <em>Dreamscape Monoliths</em>.</p>
+              <p class="feed-card__caption" data-i18n-html="feed_cap_3"><strong>Mekdes Haile</strong> Signed archival print edition for <em>Axumite Horizon</em>.</p>
               <div class="feed-card__footer">
-                <span class="feed-card__price">$290</span>
+                <span class="feed-card__price">2,900 Br</span>
                 <button type="button" class="btn btn--primary btn--sm" data-order-artwork="art-5">Order This Artwork</button>
               </div>
             </div>
@@ -278,8 +278,8 @@
         <div class="section-header">
           <div class="section-header__copy">
             <span class="eyebrow">Independent Creators</span>
-            <h2 class="section-title" id="artists-heading">Featured Artists</h2>
-            <p class="section-subtitle">Discover talented creators open for collection and bespoke commissions.</p>
+            <h2 class="section-title" id="artists-heading" data-i18n="artists_heading">Featured Artists</h2>
+            <p class="section-subtitle" data-i18n="artists_subtitle">Discover talented creators open for collection and bespoke commissions.</p>
           </div>
           <a href="pages/artists.html" class="section-link">View All Artists &rarr;</a>
         </div>
@@ -287,54 +287,86 @@
         <div class="artists-grid">
           <article class="artist-card">
             <div class="artist-card__top">
-              <img src="images/artists/artist-elena.svg" alt="Elena Rostova" class="artist-card__avatar">
-              <div><h3 class="artist-card__name">Elena Rostova</h3><div class="artist-card__specialty">Oil Painting</div><div class="artist-card__location">Florence, Italy</div></div>
+              <img src="images/artists/artist-elena.svg" alt="Dawit Tadesse" class="artist-card__avatar">
+              <div><h3 class="artist-card__name">Dawit Tadesse</h3><div class="artist-card__specialty">Oil Painting</div><div class="artist-card__location">Addis Ababa, Ethiopia</div></div>
+            </div>
+            <div class="artist-card__showcase">
+              <img src="images/artworks/artwork-terracotta-dawn.jpg" alt="Dawit showcase 1" class="artist-card__slide is-active">
+              <img src="images/artworks/artwork-botanical-ethereal.svg" alt="Dawit showcase 2" class="artist-card__slide">
+              <img src="images/banners/hero-gallery.svg" alt="Dawit showcase 3" class="artist-card__slide">
+              <img src="images/banners/custom-commission.svg" alt="Dawit showcase 4" class="artist-card__slide">
+              <span class="artist-card__slide-counter">1 / 4</span>
             </div>
             <div class="artist-card__portfolio">
-              <div class="artist-card__thumb"><img src="images/artworks/artwork-terracotta-dawn.jpg" alt="Portfolio 1"></div>
+              <div class="artist-card__thumb is-active"><img src="images/artworks/artwork-terracotta-dawn.jpg" alt="Portfolio 1"></div>
               <div class="artist-card__thumb"><img src="images/artworks/artwork-botanical-ethereal.svg" alt="Portfolio 2"></div>
               <div class="artist-card__thumb"><img src="images/banners/hero-gallery.svg" alt="Portfolio 3"></div>
+              <div class="artist-card__thumb"><img src="images/banners/custom-commission.svg" alt="Portfolio 4"></div>
             </div>
-            <button type="button" class="btn btn--outline btn--full btn--sm" data-view-artist="elena">View Profile</button>
+            <button type="button" class="btn btn--outline btn--full btn--sm" data-view-artist="dawit">View Profile</button>
           </article>
 
           <article class="artist-card">
             <div class="artist-card__top">
-              <img src="images/artists/artist-marcus.svg" alt="Marcus Vance" class="artist-card__avatar">
-              <div><h3 class="artist-card__name">Marcus Vance</h3><div class="artist-card__specialty">Pencil Drawing</div><div class="artist-card__location">London, UK</div></div>
+              <img src="images/artists/artist-marcus.svg" alt="Biniam Alemu" class="artist-card__avatar">
+              <div><h3 class="artist-card__name">Biniam Alemu</h3><div class="artist-card__specialty">Pencil Drawing</div><div class="artist-card__location">Gondar, Ethiopia</div></div>
+            </div>
+            <div class="artist-card__showcase">
+              <img src="images/artworks/artwork-solitude-charcoal.jpg" alt="Biniam showcase 1" class="artist-card__slide is-active">
+              <img src="images/banners/custom-commission.svg" alt="Biniam showcase 2" class="artist-card__slide">
+              <img src="images/artworks/artwork-botanical-ethereal.svg" alt="Biniam showcase 3" class="artist-card__slide">
+              <img src="images/banners/hero-gallery.svg" alt="Biniam showcase 4" class="artist-card__slide">
+              <span class="artist-card__slide-counter">1 / 4</span>
             </div>
             <div class="artist-card__portfolio">
-              <div class="artist-card__thumb"><img src="images/artworks/artwork-solitude-charcoal.jpg" alt="Portfolio 1"></div>
+              <div class="artist-card__thumb is-active"><img src="images/artworks/artwork-solitude-charcoal.jpg" alt="Portfolio 1"></div>
               <div class="artist-card__thumb"><img src="images/banners/custom-commission.svg" alt="Portfolio 2"></div>
               <div class="artist-card__thumb"><img src="images/artworks/artwork-botanical-ethereal.svg" alt="Portfolio 3"></div>
+              <div class="artist-card__thumb"><img src="images/banners/hero-gallery.svg" alt="Portfolio 4"></div>
             </div>
-            <button type="button" class="btn btn--outline btn--full btn--sm" data-view-artist="marcus">View Profile</button>
+            <button type="button" class="btn btn--outline btn--full btn--sm" data-view-artist="biniam">View Profile</button>
           </article>
 
           <article class="artist-card">
             <div class="artist-card__top">
-              <img src="images/artists/artist-sora.svg" alt="Sora Takahashi" class="artist-card__avatar">
-              <div><h3 class="artist-card__name">Sora Takahashi</h3><div class="artist-card__specialty">Digital Art</div><div class="artist-card__location">Tokyo, Japan</div></div>
+              <img src="images/artists/artist-sora.svg" alt="Mekdes Haile" class="artist-card__avatar">
+              <div><h3 class="artist-card__name">Mekdes Haile</h3><div class="artist-card__specialty">Tibeb &amp; Digital Art</div><div class="artist-card__location">Addis Ababa, Ethiopia</div></div>
+            </div>
+            <div class="artist-card__showcase">
+              <img src="images/artworks/artwork-dreamscape-digital.svg" alt="Mekdes showcase 1" class="artist-card__slide is-active">
+              <img src="images/artworks/artwork-atelier-typography.svg" alt="Mekdes showcase 2" class="artist-card__slide">
+              <img src="images/banners/hero-gallery.svg" alt="Mekdes showcase 3" class="artist-card__slide">
+              <img src="images/artworks/artwork-terracotta-dawn.jpg" alt="Mekdes showcase 4" class="artist-card__slide">
+              <span class="artist-card__slide-counter">1 / 4</span>
             </div>
             <div class="artist-card__portfolio">
-              <div class="artist-card__thumb"><img src="images/artworks/artwork-dreamscape-digital.svg" alt="Portfolio 1"></div>
+              <div class="artist-card__thumb is-active"><img src="images/artworks/artwork-dreamscape-digital.svg" alt="Portfolio 1"></div>
               <div class="artist-card__thumb"><img src="images/artworks/artwork-atelier-typography.svg" alt="Portfolio 2"></div>
               <div class="artist-card__thumb"><img src="images/banners/hero-gallery.svg" alt="Portfolio 3"></div>
+              <div class="artist-card__thumb"><img src="images/artworks/artwork-terracotta-dawn.jpg" alt="Portfolio 4"></div>
             </div>
-            <button type="button" class="btn btn--outline btn--full btn--sm" data-view-artist="sora">View Profile</button>
+            <button type="button" class="btn btn--outline btn--full btn--sm" data-view-artist="mekdes">View Profile</button>
           </article>
 
           <article class="artist-card">
             <div class="artist-card__top">
-              <img src="images/artists/artist-mateo.svg" alt="Mateo Alverez" class="artist-card__avatar">
-              <div><h3 class="artist-card__name">Mateo Alverez</h3><div class="artist-card__specialty">Photography</div><div class="artist-card__location">Seville, Spain</div></div>
+              <img src="images/artists/artist-mateo.svg" alt="Yohannes Kebede" class="artist-card__avatar">
+              <div><h3 class="artist-card__name">Yohannes Kebede</h3><div class="artist-card__specialty">Photography</div><div class="artist-card__location">Lalibela, Ethiopia</div></div>
+            </div>
+            <div class="artist-card__showcase">
+              <img src="images/artworks/artwork-golden-arch.svg" alt="Yohannes showcase 1" class="artist-card__slide is-active">
+              <img src="images/banners/hero-gallery.svg" alt="Yohannes showcase 2" class="artist-card__slide">
+              <img src="images/artworks/artwork-atelier-typography.svg" alt="Yohannes showcase 3" class="artist-card__slide">
+              <img src="images/banners/custom-commission.svg" alt="Yohannes showcase 4" class="artist-card__slide">
+              <span class="artist-card__slide-counter">1 / 4</span>
             </div>
             <div class="artist-card__portfolio">
-              <div class="artist-card__thumb"><img src="images/artworks/artwork-golden-arch.svg" alt="Portfolio 1"></div>
+              <div class="artist-card__thumb is-active"><img src="images/artworks/artwork-golden-arch.svg" alt="Portfolio 1"></div>
               <div class="artist-card__thumb"><img src="images/banners/hero-gallery.svg" alt="Portfolio 2"></div>
               <div class="artist-card__thumb"><img src="images/artworks/artwork-atelier-typography.svg" alt="Portfolio 3"></div>
+              <div class="artist-card__thumb"><img src="images/banners/custom-commission.svg" alt="Portfolio 4"></div>
             </div>
-            <button type="button" class="btn btn--outline btn--full btn--sm" data-view-artist="mateo">View Profile</button>
+            <button type="button" class="btn btn--outline btn--full btn--sm" data-view-artist="yohannes">View Profile</button>
           </article>
         </div>
       </div>
@@ -346,8 +378,8 @@
         <div class="section-header">
           <div class="section-header__copy">
             <span class="eyebrow">Curated Collection</span>
-            <h2 class="section-title" id="artwork-heading">Featured Artwork</h2>
-            <p class="section-subtitle">Original artworks and limited prints available to order.</p>
+            <h2 class="section-title" id="artwork-heading" data-i18n="artwork_heading">Featured Artwork</h2>
+            <p class="section-subtitle" data-i18n="artwork_subtitle">Original artworks and limited prints available to order.</p>
           </div>
           <a href="pages/gallery.html" class="section-link">Browse Full Gallery &rarr;</a>
         </div>
@@ -355,15 +387,16 @@
         <div class="artwork-grid">
           <article class="artwork-card">
             <div class="artwork-card__media">
+              <span class="artwork-card__artist-badge"><img src="images/artists/artist-elena.svg" alt="Dawit Tadesse"><span>Dawit Tadesse</span></span>
               <!-- ADD YOUR ARTWORK IMAGE: images/artworks/your-image.jpg -->
-              <img src="images/artworks/artwork-terracotta-dawn.jpg" alt="Terracotta Dawn">
+              <img src="images/artworks/artwork-terracotta-dawn.jpg" alt="Entoto Terracotta Dawn">
               <button type="button" class="artwork-card__save" data-save-artwork="art-1" aria-label="Save artwork">&#9825;</button>
             </div>
             <div class="artwork-card__body">
               <div class="artwork-card__top"><span class="artwork-card__category">Painting</span><span class="badge badge--available">Available</span></div>
-              <h3 class="artwork-card__title">Terracotta Dawn</h3>
-              <p class="artwork-card__artist">by Elena Rostova</p>
-              <div class="artwork-card__price-row"><span class="artwork-card__price">$680</span><span class="artwork-card__dimensions">80 &times; 100 cm</span></div>
+              <h3 class="artwork-card__title">Entoto Terracotta Dawn</h3>
+              <p class="artwork-card__artist">by Dawit Tadesse</p>
+              <div class="artwork-card__price-row"><span class="artwork-card__price">6,800 Br</span><span class="artwork-card__dimensions">80 &times; 100 cm</span></div>
               <div class="artwork-card__actions">
                 <button type="button" class="btn btn--outline btn--sm" data-view-artwork="art-1">View Details</button>
                 <button type="button" class="btn btn--primary btn--sm" data-order-artwork="art-1">Order</button>
@@ -373,14 +406,15 @@
 
           <article class="artwork-card">
             <div class="artwork-card__media">
+              <span class="artwork-card__artist-badge"><img src="images/artists/artist-marcus.svg" alt="Biniam Alemu"><span>Biniam Alemu</span></span>
               <img src="images/artworks/artwork-solitude-charcoal.jpg" alt="Solitude in Charcoal">
               <button type="button" class="artwork-card__save" data-save-artwork="art-2" aria-label="Save artwork">&#9825;</button>
             </div>
             <div class="artwork-card__body">
               <div class="artwork-card__top"><span class="artwork-card__category">Pencil Drawing</span><span class="badge badge--available">Available</span></div>
               <h3 class="artwork-card__title">Solitude in Charcoal</h3>
-              <p class="artwork-card__artist">by Marcus Vance</p>
-              <div class="artwork-card__price-row"><span class="artwork-card__price">$420</span><span class="artwork-card__dimensions">45 &times; 60 cm</span></div>
+              <p class="artwork-card__artist">by Biniam Alemu</p>
+              <div class="artwork-card__price-row"><span class="artwork-card__price">4,200 Br</span><span class="artwork-card__dimensions">45 &times; 60 cm</span></div>
               <div class="artwork-card__actions">
                 <button type="button" class="btn btn--outline btn--sm" data-view-artwork="art-2">View Details</button>
                 <button type="button" class="btn btn--primary btn--sm" data-order-artwork="art-2">Order</button>
@@ -390,14 +424,15 @@
 
           <article class="artwork-card">
             <div class="artwork-card__media">
-              <img src="images/artworks/artwork-golden-arch.svg" alt="Golden Archway">
+              <span class="artwork-card__artist-badge"><img src="images/artists/artist-mateo.svg" alt="Yohannes Kebede"><span>Yohannes Kebede</span></span>
+              <img src="images/artworks/artwork-golden-arch.svg" alt="Lalibela Stone Light">
               <button type="button" class="artwork-card__save" data-save-artwork="art-4" aria-label="Save artwork">&#9825;</button>
             </div>
             <div class="artwork-card__body">
               <div class="artwork-card__top"><span class="artwork-card__category">Photography</span><span class="badge badge--limited">3 Left</span></div>
-              <h3 class="artwork-card__title">Golden Archway</h3>
-              <p class="artwork-card__artist">by Mateo Alverez</p>
-              <div class="artwork-card__price-row"><span class="artwork-card__price">$350</span><span class="artwork-card__dimensions">60 &times; 75 cm</span></div>
+              <h3 class="artwork-card__title">Lalibela Stone Light</h3>
+              <p class="artwork-card__artist">by Yohannes Kebede</p>
+              <div class="artwork-card__price-row"><span class="artwork-card__price">3,500 Br</span><span class="artwork-card__dimensions">60 &times; 75 cm</span></div>
               <div class="artwork-card__actions">
                 <button type="button" class="btn btn--outline btn--sm" data-view-artwork="art-4">View Details</button>
                 <button type="button" class="btn btn--primary btn--sm" data-order-artwork="art-4">Order</button>
@@ -414,8 +449,8 @@
         <div class="commission-banner">
           <div class="commission-banner__content">
             <span class="eyebrow">Bespoke Commissions</span>
-            <h2 class="commission-banner__title" id="custom-heading">Have an Idea? Let&rsquo;s Turn It Into Art.</h2>
-            <p class="commission-banner__text">
+            <h2 class="commission-banner__title" id="custom-heading" data-i18n="custom_heading">Have an Idea? Let&rsquo;s Turn It Into Art.</h2>
+            <p class="commission-banner__text" data-i18n="custom_subtitle">
               Find the right artist and commission a unique creation made just for you.
             </p>
             <div>
@@ -435,8 +470,21 @@
     <div class="container">
       <div class="footer-grid">
         <div>
-          <a href="index.html" class="footer-brand__logo">ARTORA</a>
-          <p class="footer-brand__tagline">Discover Artists. Explore Creativity. Own Art.</p>
+          <a href="index.html" class="footer-brand__crest" aria-label="ARTORA Crest">
+            <img src="images/banners/artora-logo.jpg" alt="ARTORA — Discover Artists. Explore Creativity. Own Art.">
+          </a>
+          <p class="footer-brand__tagline" data-i18n="footer_tagline">Discover Artists. Explore Creativity. Own Art.</p>
+          <div class="footer-socials" aria-label="Social Media Links">
+            <a href="pages/feed.html" class="footer-social-link" aria-label="ARTORA Instagram">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>
+            </a>
+            <a href="pages/artists.html" class="footer-social-link" aria-label="ARTORA Pinterest">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><path d="M8 20l4-9"></path><path d="M10.7 14c.4 1.2 1.5 2 2.8 2 2.2 0 3.5-2 3.5-4.3 0-2.7-2-4.7-5-4.7-3.3 0-5.5 2.4-5.5 5.2 0 1.2.5 2.3 1.3 2.9"></path></svg>
+            </a>
+            <a href="pages/gallery.html" class="footer-social-link" aria-label="ARTORA YouTube">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33A2.78 2.78 0 0 0 3.4 19c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.25 29 29 0 0 0-.46-5.33z"></path><polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02"></polygon></svg>
+            </a>
+          </div>
         </div>
         <div>
           <h3 class="footer-col__title">Marketplace</h3>
@@ -459,9 +507,9 @@
         <div>
           <h3 class="footer-col__title">Contact</h3>
           <ul class="footer-links">
-            <li class="footer-contact-item">hello@artora.art</li>
-            <li class="footer-contact-item">+1 (555) 284-9100</li>
-            <li class="footer-contact-item">24 Via della Spiga, Gallery District</li>
+            <li class="footer-contact-item"><strong>Email:</strong> yared alem gebremariyam</li>
+            <li class="footer-contact-item"><strong>Phone:</strong> +251936806458</li>
+            <li class="footer-contact-item"><strong>Address:</strong> Mekelle University Arid Campus</li>
           </ul>
         </div>
       </div>
@@ -478,9 +526,9 @@
            STUDENT DETAILS: Replace with your Name, ID, and Section
            ============================================================ -->
       <div class="footer-student-credit" id="student-credit">
-        <span><strong>Name:</strong> [Your Name]</span>
-        <span><strong>ID:</strong> [Your Student ID]</span>
-        <span><strong>Section:</strong> [Your Section]</span>
+        <span><strong data-i18n="footer_credit_name">Name:</strong> Yared Alem G/mariyam</span>
+        <span><strong data-i18n="footer_credit_id">ID:</strong> Ugr/196113/17</span>
+        <span><strong data-i18n="footer_credit_section">Section:</strong> Sec 2</span>
       </div>
     </div>
   </footer>
@@ -492,7 +540,7 @@
       <button type="button" class="modal__close" data-close-modal="search-modal" aria-label="Close search">&times;</button>
       <h2 class="modal__title" id="search-modal-title">Search ARTORA</h2>
       <p class="modal__subtitle">Search artists or artwork by title and category.</p>
-      <input type="search" id="search-input" class="form-control" placeholder="Try &ldquo;Elena&rdquo;, &ldquo;Charcoal&rdquo;, or &ldquo;Photography&rdquo;...">
+      <input type="search" id="search-input" class="form-control" placeholder="Try &ldquo;Dawit&rdquo;, &ldquo;Charcoal&rdquo;, or &ldquo;Photography&rdquo;...">
       <div class="search-results" id="search-results"></div>
     </div>
   </div>
@@ -557,7 +605,7 @@
       <div class="drawer__header"><h2 class="font-heading">Your Art Cart</h2><button type="button" class="icon-btn" data-close-cart>&times;</button></div>
       <div class="drawer__body" id="cart-items-container"></div>
       <div class="drawer__footer">
-        <div class="cart-summary-row"><span>Subtotal</span><span id="cart-subtotal">$0</span></div>
+        <div class="cart-summary-row"><span>Subtotal</span><span id="cart-subtotal">0 Br</span></div>
         <button type="button" class="btn btn--primary btn--full" id="checkout-btn">Proceed to Order</button>
       </div>
     </div>
@@ -571,5 +619,6 @@
   <script src="js/authentication.js"></script>
   <script src="js/cart.js"></script>
   <script src="js/feed.js"></script>
+  <script src="js/i18n.js"></script>
 </body>
 </html>

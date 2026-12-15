@@ -1,10 +1,5 @@
 /**
- * ARTORA — Centralized Mock Data (Frontend Prototype Database)
- *
- * Edit this file to add or customize mock accounts, artists, artworks,
- * submissions, orders, custom requests, categories, and notifications.
- * Runtime changes (new registrations, orders, uploads, approvals) are
- * persisted in browser localStorage on top of this initial dataset.
+ * ARTORA — Centralized Mock Data (Ethiopian Creative Marketplace)
  */
 (function () {
   'use strict';
@@ -24,18 +19,18 @@
       },
       {
         id: 'acc-1',
-        username: 'clara',
-        name: 'Clara Moreau',
-        email: 'clara@artora.art',
+        username: 'rahel',
+        name: 'Rahel Tesfaye',
+        email: 'rahel@artora.art',
         password: 'customer123',
         role: 'customer',
         status: 'active'
       },
       {
         id: 'acc-2',
-        username: 'elena',
-        name: 'Elena Rostova',
-        email: 'elena@artora.art',
+        username: 'dawit',
+        name: 'Dawit Tadesse',
+        email: 'dawit@artora.art',
         password: 'artist123',
         role: 'artist',
         status: 'active'
@@ -43,26 +38,26 @@
       {
         id: 'acc-3',
         username: 'marcus',
-        name: 'Marcus Vance',
-        email: 'marcus@artora.art',
+        name: 'Biniam Alemu',
+        email: 'biniam@artora.art',
         password: 'artist123',
         role: 'artist',
         status: 'active'
       },
       {
         id: 'acc-4',
-        username: 'sora',
-        name: 'Sora Takahashi',
-        email: 'sora@artora.art',
+        username: 'mekdes',
+        name: 'Mekdes Haile',
+        email: 'mekdes@artora.art',
         password: 'artist123',
         role: 'artist',
         status: 'active'
       },
       {
         id: 'acc-5',
-        username: 'mateo',
-        name: 'Mateo Alverez',
-        email: 'mateo@artora.art',
+        username: 'yohannes',
+        name: 'Yohannes Kebede',
+        email: 'yohannes@artora.art',
         password: 'artist123',
         role: 'artist',
         status: 'active'
@@ -70,56 +65,60 @@
     ],
 
     artists: {
-      elena: {
-        id: 'elena',
-        name: 'Elena Rostova',
-        specialty: 'Oil Painting & Impasto',
-        location: 'Florence, Italy',
+      dawit: {
+        id: 'dawit',
+        name: 'Dawit Tadesse',
+        specialty: 'Oil Painting & Habesha Impasto',
+        location: 'Addis Ababa, Ethiopia',
         avatar: 'images/artists/artist-elena.svg',
-        bio: 'Trained in classical restoration in Florence, Elena paints tactile contemporary abstracts using natural earth pigments, terracotta oxides, and palette knives on raw Belgian linen.',
+        bio: 'Trained at the Alle School of Fine Arts in Addis Ababa, Dawit paints warm textured abstracts inspired by Ethiopian red earth, sunlit highlands, and traditional Tibeb rhythms.',
         portfolio: [
           'images/artworks/artwork-terracotta-dawn.jpg',
+          'images/artworks/artwork-botanical-ethereal.svg',
+          'images/banners/hero-gallery.svg',
+          'images/banners/custom-commission.svg'
+        ]
+      },
+      biniam: {
+        id: 'biniam',
+        name: 'Biniam Alemu',
+        specialty: 'Charcoal & Pencil Drawing',
+        location: 'Gondar, Ethiopia',
+        avatar: 'images/artists/artist-marcus.svg',
+        bio: 'Biniam captures expressive Habesha portraiture and quiet everyday gestures in willow charcoal and archival cotton rag.',
+        portfolio: [
+          'images/artworks/artwork-solitude-charcoal.jpg',
+          'images/banners/custom-commission.svg',
           'images/artworks/artwork-botanical-ethereal.svg',
           'images/banners/hero-gallery.svg'
         ]
       },
-      marcus: {
-        id: 'marcus',
-        name: 'Marcus Vance',
-        specialty: 'Charcoal & Pencil Drawing',
-        location: 'London, United Kingdom',
-        avatar: 'images/artists/artist-marcus.svg',
-        bio: 'Marcus explores human quietude and architectural light through willow charcoal, compressed graphite, and archival cotton paper.',
-        portfolio: [
-          'images/artworks/artwork-solitude-charcoal.jpg',
-          'images/banners/custom-commission.svg',
-          'images/artworks/artwork-botanical-ethereal.svg'
-        ]
-      },
-      sora: {
-        id: 'sora',
-        name: 'Sora Takahashi',
-        specialty: 'Digital Art & Graphic Design',
-        location: 'Tokyo, Japan',
+      mekdes: {
+        id: 'mekdes',
+        name: 'Mekdes Haile',
+        specialty: 'Digital Art & Tibeb Design',
+        location: 'Addis Ababa, Ethiopia',
         avatar: 'images/artists/artist-sora.svg',
-        bio: 'Blending modernist Swiss grids with serene surreal landscapes, Sora produces museum-grade giclée editions and architectural poster prints.',
+        bio: 'Blending Axumite heritage with modernist Tibeb geometry, Mekdes creates archival prints and contemporary Ethiopian visual stories.',
         portfolio: [
           'images/artworks/artwork-dreamscape-digital.svg',
           'images/artworks/artwork-atelier-typography.svg',
-          'images/banners/hero-gallery.svg'
+          'images/banners/hero-gallery.svg',
+          'images/artworks/artwork-terracotta-dawn.jpg'
         ]
       },
-      mateo: {
-        id: 'mateo',
-        name: 'Mateo Alverez',
+      yohannes: {
+        id: 'yohannes',
+        name: 'Yohannes Kebede',
         specialty: 'Fine-Art Photography',
-        location: 'Seville, Spain',
+        location: 'Lalibela, Ethiopia',
         avatar: 'images/artists/artist-mateo.svg',
-        bio: 'Working exclusively with medium-format film, Mateo documents Mediterranean geometry, sunlit clay archways, and tranquil shadow play.',
+        bio: 'Documenting Ethiopia’s rock-hewn churches, sunlit stone arches, and highland morning mist on medium-format film.',
         portfolio: [
           'images/artworks/artwork-golden-arch.svg',
           'images/banners/hero-gallery.svg',
-          'images/artworks/artwork-atelier-typography.svg'
+          'images/artworks/artwork-atelier-typography.svg',
+          'images/banners/custom-commission.svg'
         ]
       }
     },
@@ -127,107 +126,109 @@
     artworks: {
       'art-1': {
         id: 'art-1',
-        title: 'Terracotta Dawn',
-        artistId: 'elena',
-        artistName: 'Elena Rostova',
+        title: 'Entoto Terracotta Dawn',
+        artistId: 'dawit',
+        artistName: 'Dawit Tadesse',
         category: 'Painting',
-        price: 680,
+        price: 6800,
         availability: 'Available',
         dimensions: '80 × 100 cm',
-        medium: 'Oil & earth pigment on Belgian linen',
+        medium: 'Oil & natural earth pigment on Ethiopian linen',
         image: 'images/artworks/artwork-terracotta-dawn.jpg',
-        description: 'Sweeping palette-knife impasto layers in burnt terracotta, warm ivory, and charcoal create rich physical depth and warm gallery presence.'
+        description: 'Sweeping palette-knife impasto layers inspired by morning light rising over the Entoto hills in burnt terracotta, warm ivory, and charcoal.'
       },
       'art-2': {
         id: 'art-2',
         title: 'Solitude in Charcoal',
-        artistId: 'marcus',
-        artistName: 'Marcus Vance',
+        artistId: 'biniam',
+        artistName: 'Biniam Alemu',
         category: 'Pencil Drawing',
-        price: 420,
+        price: 4200,
         availability: 'Available',
         dimensions: '45 × 60 cm',
         medium: 'Willow charcoal & graphite on 300gsm cotton rag',
         image: 'images/artworks/artwork-solitude-charcoal.jpg',
-        description: 'An intimate figurative profile built with delicate cross-hatching and soft chamois tonal transitions. Ships framed or unframed.'
+        description: 'An intimate figurative profile built with delicate cross-hatching and soft chamois tonal transitions.'
       },
       'art-3': {
         id: 'art-3',
-        title: 'Botanical Ethereal',
-        artistId: 'elena',
-        artistName: 'Elena Rostova',
+        title: 'Abyssinian Botanical',
+        artistId: 'dawit',
+        artistName: 'Dawit Tadesse',
         category: 'Illustration',
-        price: 240,
+        price: 2400,
         availability: 'Available',
         dimensions: '40 × 50 cm',
         medium: 'Sepia ink & gouache wash on archival ivory paper',
         image: 'images/artworks/artwork-botanical-ethereal.svg',
-        description: 'Organic fig and olive branches rendered in fine archival ink over layered terracotta and olive-sage gouache washes.'
+        description: 'Koseret and wild Ethiopian olive branches rendered in fine ink over terracotta and highland green washes.'
       },
       'art-4': {
         id: 'art-4',
-        title: 'Golden Archway',
-        artistId: 'mateo',
-        artistName: 'Mateo Alverez',
+        title: 'Lalibela Stone Light',
+        artistId: 'yohannes',
+        artistName: 'Yohannes Kebede',
         category: 'Photography',
-        price: 350,
+        price: 3500,
         availability: 'Limited (3 Left)',
         dimensions: '60 × 75 cm',
         medium: 'Medium-format analog C-print, signed edition of 10',
         image: 'images/artworks/artwork-golden-arch.svg',
-        description: 'Captured at late afternoon in Seville, highlighting crisp diagonal shadows across sun-baked clay architecture.'
+        description: 'Golden hour sunlight slicing through carved volcanic tuff stone arches in Lalibela.'
       },
       'art-5': {
         id: 'art-5',
-        title: 'Dreamscape Monoliths',
-        artistId: 'sora',
-        artistName: 'Sora Takahashi',
+        title: 'Axumite Horizon',
+        artistId: 'mekdes',
+        artistName: 'Mekdes Haile',
         category: 'Digital Art',
-        price: 290,
+        price: 2900,
         availability: 'Available',
         dimensions: '50 × 60 cm',
         medium: 'Archival pigment giclée on Hahnemühle Photo Rag',
         image: 'images/artworks/artwork-dreamscape-digital.svg',
-        description: 'Sculpted sandstone monoliths suspended over tranquil desert dunes beneath a warm copper-ivory horizon.'
+        description: 'Monumental Axum stelae silhouetted against tranquil Simien mountain ridges beneath a copper-ivory sky.'
       },
       'art-6': {
         id: 'art-6',
-        title: 'Atelier Form No. 4',
-        artistId: 'sora',
-        artistName: 'Sora Takahashi',
+        title: 'Tibeb Geometry No. 4',
+        artistId: 'mekdes',
+        artistName: 'Mekdes Haile',
         category: 'Graphic Design',
-        price: 195,
+        price: 1950,
         availability: 'Sold Out',
         dimensions: '50 × 70 cm',
-        medium: 'Screenprint on 320gsm muted beige cotton stock',
+        medium: 'Screenprint on 320gsm cotton stock',
         image: 'images/artworks/artwork-atelier-typography.svg',
-        description: 'Balanced modernist geometry inspired by mid-century exhibition posters in charcoal, warm beige, and terracotta.'
+        description: 'Modernist graphic print celebrating traditional Ethiopian Tibeb diamond symmetry in terracotta, ochre gold, and highland green.'
       }
     },
 
     submissions: [
       {
         id: 'sub-seed-1',
-        title: 'Amber Courtyard Study',
-        artistId: 'elena',
-        artistName: 'Elena Rostova',
+        title: 'Addis Courtyard Study',
+        artistId: 'dawit',
+        artistEmail: 'dawit@artora.art',
+        artistName: 'Dawit Tadesse',
         artistAvatar: 'images/artists/artist-elena.svg',
         category: 'Painting',
         postType: 'sale',
-        price: 540,
+        price: 5400,
         availability: 'Available',
         dimensions: '60 × 75 cm',
         medium: 'Oil & natural terracotta pigment on linen',
-        caption: 'Submitted for gallery review — warm afternoon study painted in Florence.',
+        caption: 'Submitted for gallery review — warm afternoon study painted in Addis Ababa.',
         image: 'images/artworks/artwork-terracotta-dawn.jpg',
         status: 'pending',
         submittedAt: '2026-12-15'
       },
       {
         id: 'sub-seed-2',
-        title: 'Evening Graphite Sketch',
-        artistId: 'marcus',
-        artistName: 'Marcus Vance',
+        title: 'Gondar Evening Sketch',
+        artistId: 'biniam',
+        artistEmail: 'biniam@artora.art',
+        artistName: 'Biniam Alemu',
         artistAvatar: 'images/artists/artist-marcus.svg',
         category: 'Pencil Drawing',
         postType: 'showcase',
@@ -245,18 +246,18 @@
     applications: [
       {
         id: 'app-1',
-        name: 'Nadia Al-Mansoor',
-        email: 'nadia.studio@artora.art',
+        name: 'Selamawit Bekele',
+        email: 'selam.studio@artora.art',
         specialty: 'Illustration & Gouache',
-        location: 'Amman, Jordan',
+        location: 'Bahir Dar, Ethiopia',
         status: 'pending'
       },
       {
         id: 'app-2',
-        name: 'Liam O’Connor',
-        email: 'liam.print@artora.art',
+        name: 'Solomon Girma',
+        email: 'solomon.print@artora.art',
         specialty: 'Graphic Design',
-        location: 'Dublin, Ireland',
+        location: 'Hawassa, Ethiopia',
         status: 'pending'
       }
     ],
@@ -273,25 +274,25 @@
     orders: [
       {
         id: 'ORD-1042',
-        customerName: 'Clara Moreau',
-        customerEmail: 'clara@artora.art',
-        artistId: 'elena',
-        artistName: 'Elena Rostova',
+        customerName: 'Rahel Tesfaye',
+        customerEmail: 'rahel@artora.art',
+        artistId: 'dawit',
+        artistName: 'Dawit Tadesse',
         artworkId: 'art-1',
-        artworkTitle: 'Terracotta Dawn',
-        price: 680,
+        artworkTitle: 'Entoto Terracotta Dawn',
+        price: 6800,
         status: 'Pending',
         createdAt: '2026-12-14'
       },
       {
         id: 'ORD-1018',
-        customerName: 'Clara Moreau',
-        customerEmail: 'clara@artora.art',
-        artistId: 'mateo',
-        artistName: 'Mateo Alverez',
+        customerName: 'Rahel Tesfaye',
+        customerEmail: 'rahel@artora.art',
+        artistId: 'yohannes',
+        artistName: 'Yohannes Kebede',
         artworkId: 'art-4',
-        artworkTitle: 'Golden Archway',
-        price: 350,
+        artworkTitle: 'Lalibela Stone Light',
+        price: 3500,
         status: 'Delivered',
         createdAt: '2026-12-08'
       }
@@ -300,15 +301,15 @@
     customRequests: [
       {
         id: 'REQ-209',
-        customerName: 'Clara Moreau',
-        customerEmail: 'clara@artora.art',
-        artistName: 'Elena Rostova',
+        customerName: 'Rahel Tesfaye',
+        customerEmail: 'rahel@artora.art',
+        artistName: 'Dawit Tadesse',
         category: 'Painting',
-        budget: 450,
-        description: 'Warm Mediterranean courtyard palette in terracotta and ivory, 60 × 80 cm.',
+        budget: 4500,
+        description: 'Warm Ethiopian coffee ceremony palette in terracotta, gold, and ivory, 60 × 80 cm.',
         references: [],
-        proposalPrice: 480,
-        proposalNote: 'Includes preliminary color sketch and museum-grade stretched linen canvas.',
+        proposalPrice: 4800,
+        proposalNote: 'Includes preliminary color sketch and stretched Ethiopian linen canvas.',
         status: 'Proposal Sent',
         createdAt: '2026-12-13'
       }
@@ -318,8 +319,8 @@
       {
         id: 'REP-101',
         targetType: 'Comment',
-        targetTitle: 'Off-topic promotional link on "Terracotta Dawn"',
-        reportedBy: 'Clara Moreau',
+        targetTitle: 'Off-topic promotional link on "Entoto Terracotta Dawn"',
+        reportedBy: 'Rahel Tesfaye',
         reason: 'External spam link',
         status: 'pending',
         createdAt: '2026-12-15'
@@ -330,14 +331,14 @@
       {
         id: 'NOTIF-1',
         role: 'customer',
-        message: 'Elena Rostova sent a custom artwork proposal ($480) for REQ-209.',
+        message: 'Dawit Tadesse sent a custom artwork proposal (4,800 Br) for REQ-209.',
         read: false,
         createdAt: '2026-12-15'
       },
       {
         id: 'NOTIF-2',
         role: 'artist',
-        message: 'New order #ORD-1042 received for Terracotta Dawn ($680).',
+        message: 'New order #ORD-1042 received for Entoto Terracotta Dawn (6,800 Br).',
         read: false,
         createdAt: '2026-12-14'
       }

@@ -1,28 +1,20 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 720" role="img" aria-label="Golden Arch minimalist architectural photography">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 720" role="img" aria-label="Lalibela Light rock-hewn Ethiopian stone arch photography">
   <defs>
-    <linearGradient id="skyWarm" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#E7D8C5"/>
-      <stop offset="100%" stop-color="#F6EDE1"/>
+    <linearGradient id="lalibelaSky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#F2DFC6"/>
+      <stop offset="100%" stop-color="#F8F1E7"/>
     </linearGradient>
-    <linearGradient id="terracottaWall" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#CD8363"/>
-      <stop offset="100%" stop-color="#A65A3D"/>
-    </linearGradient>
-    <linearGradient id="shadowWall" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#7D432E"/>
-      <stop offset="100%" stop-color="#532C1E"/>
+    <linearGradient id="tuffStone" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#C9734E"/>
+      <stop offset="100%" stop-color="#8E472D"/>
     </linearGradient>
   </defs>
-  <rect width="800" height="720" fill="url(#skyWarm)"/>
-  <!-- Distant Courtyard Wall -->
-  <rect x="120" y="190" width="560" height="530" fill="#E6D2BC"/>
-  <!-- Dramatic Diagonal Sunlight Shadow -->
-  <polygon points="120,440 680,190 680,720 120,720" fill="#D5B89A" opacity="0.65"/>
-  <!-- Foreground Terracotta Arch -->
-  <path d="M 0 0 L 800 0 L 800 720 L 575 720 L 575 350 A 175 175 0 0 0 225 350 L 225 720 L 0 720 Z" fill="url(#terracottaWall)"/>
-  <!-- Inner Arch Depth -->
-  <path d="M 225 720 L 225 350 A 175 175 0 0 1 575 350 L 550 350 A 150 150 0 0 0 250 350 L 250 720 Z" fill="url(#shadowWall)" opacity="0.85"/>
-  <!-- Sunlit Courtyard Floor -->
-  <polygon points="225,720 250,590 550,590 575,720" fill="#EFE3D3"/>
-  <polygon points="250,590 420,590 290,720 225,720" fill="#8B4E37" opacity="0.4"/>
+  <rect width="800" height="720" fill="url(#lalibelaSky)"/>
+  <rect x="120" y="180" width="560" height="540" fill="#DFC3A5"/>
+  <polygon points="120,450 680,180 680,720 120,720" fill="#B88766" opacity="0.52"/>
+  <!-- Rock-hewn Ethiopian Archway & Carved Cross Window -->
+  <path d="M 0 0 L 800 0 L 800 720 L 580 720 L 580 350 A 180 180 0 0 0 220 350 L 220 720 L 0 720 Z" fill="url(#tuffStone)"/>
+  <rect x="378" y="110" width="44" height="104" rx="4" fill="#F6E6D2"/>
+  <rect x="348" y="140" width="104" height="44" rx="4" fill="#F6E6D2"/>
+  <polygon points="220,720 255,585 545,585 580,720" fill="#EDE0CE"/>
 </svg>

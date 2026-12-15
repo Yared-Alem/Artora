@@ -1,16 +1,15 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" role="img" aria-label="Sora Takahashi portrait">
-  <rect width="400" height="400" fill="#EFE7DA"/>
-  <circle cx="315" cy="95" r="55" fill="#B86B4B" opacity="0.22"/>
-  <!-- Knit Top -->
-  <path d="M 75 400 C 85 305, 132 275, 200 275 C 268 275, 315 305, 325 400 Z" fill="#C7A689"/>
-  <!-- Hair Back -->
-  <path d="M 122 175 C 118 98, 165 78, 200 78 C 235 78, 282 98, 278 175 L 285 280 L 115 280 Z" fill="#1F1D1C"/>
-  <!-- Neck & Face -->
-  <rect x="180" y="220" width="40" height="62" rx="16" fill="#F0D0BA"/>
-  <ellipse cx="200" cy="174" rx="54" ry="66" fill="#F6D8C4"/>
-  <!-- Bangs -->
-  <path d="M 142 152 Q 170 116 200 128 Q 230 116 258 152 C 254 105, 226 88, 200 88 C 174 88, 146 105, 142 152 Z" fill="#1F1D1C"/>
-  <circle cx="179" cy="174" r="4" fill="#1F1D1C"/>
-  <circle cx="221" cy="174" r="4" fill="#1F1D1C"/>
-  <path d="M 188 205 Q 200 214 212 205" fill="none" stroke="#B86B4B" stroke-width="2.8" stroke-linecap="round"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" role="img" aria-label="Mekdes Haile Ethiopian artist portrait">
+  <rect width="400" height="400" fill="#E3D7C5"/>
+  <circle cx="315" cy="95" r="52" fill="#C8923E" opacity="0.25"/>
+  <!-- Habesha Kemis Dress & Tibeb Trim -->
+  <path d="M 72 400 C 82 305, 130 275, 200 275 C 270 275, 318 305, 328 400 Z" fill="#FAF6EE"/>
+  <path d="M 178 275 L 178 400 M 222 275 L 222 400" stroke="#B86B4B" stroke-width="10"/>
+  <path d="M 200 275 L 200 400" stroke="#3D6B4B" stroke-width="6"/>
+  <!-- Hair & Face -->
+  <circle cx="200" cy="148" r="68" fill="#1D1918"/>
+  <rect x="180" y="216" width="40" height="62" rx="16" fill="#9A6244"/>
+  <ellipse cx="200" cy="174" rx="54" ry="66" fill="#A66B4C"/>
+  <circle cx="179" cy="172" r="4" fill="#1D1918"/>
+  <circle cx="221" cy="172" r="4" fill="#1D1918"/>
+  <path d="M 186 204 Q 200 214 214 204" fill="none" stroke="#5E3320" stroke-width="3" stroke-linecap="round"/>
 </svg>

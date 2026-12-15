@@ -38,7 +38,7 @@
   const ACCOUNTS_KEY = 'artora_accounts';
   const REPORTS_KEY = 'artora_reports';
   const NOTIFICATIONS_KEY = 'artora_notifications';
-  const ARTIST_PROFILES_KEY = 'artora_artist_profiles';
+  const ARTIST_PROFILES_MAP_KEY = 'artora_artist_profiles_map';
 
   const DEFAULT_ORDERS = MOCK.orders || [];
   const DEFAULT_CUSTOM_REQUESTS = MOCK.customRequests || [];
@@ -148,30 +148,72 @@
       });
       this.saveNotifications(list);
     },
-    getArtistProfileOverride() {
-      return readJsonStorage(ARTIST_PROFILES_KEY, ARTORA.data.artists.elena);
+    getArtistProfilesMap() {
+      return readJsonStorage(ARTIST_PROFILES_MAP_KEY, {});
     },
-    saveArtistProfileOverride(profile) {
-      writeJsonStorage(ARTIST_PROFILES_KEY, profile);
+    getArtistProfileForUser(user) {
+      if (!user) return ARTORA.data.artists.dawit || Object.values(ARTORA.data.artists)[0];
+      const map = this.getArtistProfilesMap();
+      const key = user.id || user.email;
+      if (map[key]) return map[key];
+
+      const uname = (user.username || '').toLowerCase();
+      if (uname && ARTORA.data.artists[uname]) {
+        return { ...ARTORA.data.artists[uname], email: user.email };
+      }
+
+      return {
+        id: key,
+        name: user.name,
+        email: user.email,
+        specialty: 'Contemporary Ethiopian Art',
+        location: 'Addis Ababa, Ethiopia',
+        avatar: 'images/artists/artist-default.svg',
+        bio: `Independent artist ${user.name} creating original works on ARTORA.`,
+        portfolio: []
+      };
+    },
+    saveArtistProfileForUser(user, profile) {
+      const map = this.getArtistProfilesMap();
+      const key = (profile && profile.id) || (user && (user.id || user.email)) || 'default';
+      map[key] = profile;
+      writeJsonStorage(ARTIST_PROFILES_MAP_KEY, map);
     }
   };
 
   function syncApprovedArtworksToCatalog() {
-    const profileOverride = ARTORA.store.getArtistProfileOverride();
-    if (profileOverride && profileOverride.id && ARTORA.data.artists[profileOverride.id]) {
-      ARTORA.data.artists[profileOverride.id] = {
-        ...ARTORA.data.artists[profileOverride.id],
-        ...profileOverride
+    const profilesMap = ARTORA.store.getArtistProfilesMap();
+    Object.keys(profilesMap).forEach((key) => {
+      const p = profilesMap[key];
+      if (!p || !p.id) return;
+      ARTORA.data.artists[p.id] = {
+        ...(ARTORA.data.artists[p.id] || {}),
+        ...p
       };
-    }
+    });
 
     const approved = ARTORA.store.getApprovedSubmissions();
     approved.forEach((sub) => {
+      const aid = sub.artistId || 'dawit';
+      if (!ARTORA.data.artists[aid]) {
+        ARTORA.data.artists[aid] = {
+          id: aid,
+          name: sub.artistName,
+          specialty: sub.category || 'Independent Artist',
+          location: 'Ethiopia',
+          avatar: sub.artistAvatar || 'images/artists/artist-default.svg',
+          bio: `${sub.artistName} is an independent artist sharing original works on ARTORA.`,
+          portfolio: [sub.image]
+        };
+      } else if (sub.image && !ARTORA.data.artists[aid].portfolio.includes(sub.image)) {
+        ARTORA.data.artists[aid].portfolio.unshift(sub.image);
+      }
+
       if (sub.postType === 'sale') {
         ARTORA.data.artworks[sub.id] = {
           id: sub.id,
           title: sub.title,
-          artistId: sub.artistId || 'elena',
+          artistId: aid,
           artistName: sub.artistName,
           category: sub.category,
           price: Number(sub.price) || 250,
@@ -210,7 +252,7 @@
     },
 
     formatPrice(amount) {
-      return '$' + Number(amount).toLocaleString('en-US');
+      return Number(amount).toLocaleString('en-US') + ' Br';
     },
 
     openModal(modalId) {
@@ -355,6 +397,7 @@
     }
 
     ARTORA.utils.openModal('detail-modal');
+    if (ARTORA.i18n) ARTORA.i18n.applyTranslations();
   }
 
   function openArtistPreview(artistId) {
@@ -409,6 +452,7 @@
     }
 
     ARTORA.utils.openModal('detail-modal');
+    if (ARTORA.i18n) ARTORA.i18n.applyTranslations();
   }
 
   function initGlobalModalHandlers() {
@@ -439,11 +483,55 @@
     });
   }
 
+  function initArtistShowcases() {
+    const cards = document.querySelectorAll('.artist-card, .profile-banner[data-artist-showcase]');
+    cards.forEach((card, cardIdx) => {
+      if (card.dataset.showcaseBound === 'true') return;
+      const slides = card.querySelectorAll('.artist-card__slide');
+      if (slides.length < 2) return;
+
+      card.dataset.showcaseBound = 'true';
+      const thumbs = card.querySelectorAll('.artist-card__thumb');
+      const counter = card.querySelector('.artist-card__slide-counter');
+      let current = 0;
+      let paused = false;
+
+      function showSlide(nextIdx) {
+        current = (nextIdx + slides.length) % slides.length;
+        slides.forEach((s, idx) => s.classList.toggle('is-active', idx === current));
+        thumbs.forEach((t, idx) => t.classList.toggle('is-active', idx === current));
+        if (counter) counter.textContent = `${current + 1} / ${slides.length}`;
+      }
+
+      thumbs.forEach((thumb, idx) => {
+        thumb.addEventListener('click', () => showSlide(idx));
+      });
+
+      card.addEventListener('mouseenter', () => {
+        paused = true;
+      });
+      card.addEventListener('mouseleave', () => {
+        paused = false;
+      });
+
+      showSlide(0);
+      setTimeout(() => {
+        setInterval(() => {
+          if (!paused && document.body.contains(card)) {
+            showSlide(current + 1);
+          }
+        }, 2800);
+      }, cardIdx * 550);
+    });
+  }
+
   ARTORA.openArtworkPreview = openArtworkPreview;
   ARTORA.openArtistPreview = openArtistPreview;
+  ARTORA.initArtistShowcases = initArtistShowcases;
 
   document.addEventListener('DOMContentLoaded', () => {
     initCategoryFiltering();
     initGlobalModalHandlers();
+    initArtistShowcases();
   });
 })();

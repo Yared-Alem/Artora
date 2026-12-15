@@ -273,6 +273,7 @@
                 )
                 .join('');
       }
+      if (ARTORA.i18n) ARTORA.i18n.applyTranslations();
     }
 
     // Profile form
@@ -355,6 +356,10 @@
     const currentArtistUser = enforceRoleGuard(root, ['artist'], 'Artist Account');
     if (!currentArtistUser) return;
 
+    function getActiveArtistProfile() {
+      return ARTORA.store.getArtistProfileForUser(currentArtistUser);
+    }
+
     if (currentArtistUser.status === 'pending_approval') {
       const mainCol = root.querySelector('.dashboard-main');
       if (mainCol) {
@@ -420,10 +425,27 @@
       renderImagePreview(presetSelect.value);
     }
 
+    function isCurrentArtistSubmission(sub) {
+      const profile = getActiveArtistProfile();
+      return (
+        sub.artistId === profile.id ||
+        sub.artistId === currentArtistUser.id ||
+        (sub.artistEmail && sub.artistEmail.toLowerCase() === currentArtistUser.email.toLowerCase()) ||
+        sub.artistName.toLowerCase() === (profile.name || currentArtistUser.name).toLowerCase()
+      );
+    }
+
     function renderAllArtistPanels() {
-      const submissions = ARTORA.store.getSubmissions();
-      const orders = ARTORA.store.getOrders();
-      const requests = ARTORA.store.getCustomRequests();
+      const activeProfile = getActiveArtistProfile();
+      const submissions = ARTORA.store.getSubmissions().filter(isCurrentArtistSubmission);
+      const orders = ARTORA.store.getOrders().filter(
+        (o) =>
+          o.artistId === activeProfile.id ||
+          o.artistName.toLowerCase() === (activeProfile.name || currentArtistUser.name).toLowerCase()
+      );
+      const requests = ARTORA.store.getCustomRequests().filter(
+        (r) => r.artistName.toLowerCase() === (activeProfile.name || currentArtistUser.name).toLowerCase()
+      );
 
       const earnedTotal = orders
         .filter((o) => o.status !== 'Rejected' && o.status !== 'Cancelled')
@@ -566,7 +588,7 @@
                           : ''
                       }
                       <form class="artist-proposal-form" data-req-id="${escapeHtml(req.id)}" style="display: flex; gap: 0.6rem; flex-wrap: wrap;">
-                        <input type="number" class="form-control" style="width: 140px;" placeholder="Quote $" value="${escapeHtml(req.proposalPrice || req.budget)}" required>
+                        <input type="number" class="form-control" style="width: 140px;" placeholder="Quote (Br)" value="${escapeHtml(req.proposalPrice || req.budget)}" required>
                         <input type="text" class="form-control" style="flex: 1; min-width: 200px;" placeholder="Proposal note & timeline..." value="${escapeHtml(req.proposalNote || '')}" required>
                         <button type="submit" class="btn btn--primary btn--sm">Send Proposal</button>
                       </form>
@@ -585,7 +607,7 @@
               r.id === pForm.dataset.reqId ? { ...r, proposalPrice, proposalNote, status: 'Proposal Sent' } : r
             );
             ARTORA.store.saveCustomRequests(next);
-            ARTORA.store.addNotification('customer', `Artist sent a $${proposalPrice} proposal for #${pForm.dataset.reqId}.`);
+            ARTORA.store.addNotification('customer', `Artist sent a ${formatPrice(proposalPrice)} proposal for #${pForm.dataset.reqId}.`);
             ARTORA.utils.showToast('Custom artwork proposal sent to customer.');
             renderAllArtistPanels();
           });
@@ -604,14 +626,15 @@
           </p>
         `;
       }
+      if (ARTORA.i18n) ARTORA.i18n.applyTranslations();
     }
 
     // Artist Profile Editor
     const profileForm = document.getElementById('artist-profile-form');
-    const savedProfile = ARTORA.store.getArtistProfileOverride();
-    let editedAvatarData = savedProfile.avatar || 'images/artists/artist-elena.svg';
+    const savedProfile = getActiveArtistProfile();
+    let editedAvatarData = savedProfile.avatar || 'images/artists/artist-default.svg';
     if (profileForm) {
-      document.getElementById('artist-edit-name').value = savedProfile.name || '';
+      document.getElementById('artist-edit-name').value = savedProfile.name || currentArtistUser.name || '';
       document.getElementById('artist-edit-specialty').value = savedProfile.specialty || '';
       document.getElementById('artist-edit-location').value = savedProfile.location || '';
       document.getElementById('artist-edit-bio').value = savedProfile.bio || '';
@@ -626,16 +649,21 @@
 
       profileForm.addEventListener('submit', (e) => {
         e.preventDefault();
-        ARTORA.store.saveArtistProfileOverride({
+        const updatedName = document.getElementById('artist-edit-name').value.trim() || currentArtistUser.name;
+        ARTORA.store.saveArtistProfileForUser(currentArtistUser, {
           ...savedProfile,
-          id: savedProfile.id || 'elena',
-          name: document.getElementById('artist-edit-name').value.trim(),
+          id: savedProfile.id || currentArtistUser.id,
+          email: currentArtistUser.email,
+          name: updatedName,
           specialty: document.getElementById('artist-edit-specialty').value.trim(),
           location: document.getElementById('artist-edit-location').value.trim(),
           bio: document.getElementById('artist-edit-bio').value.trim(),
           avatar: editedAvatarData
         });
-        ARTORA.utils.showToast('Artist profile updated and synced with public profile page.');
+        const updatedSession = { ...currentArtistUser, name: updatedName };
+        ARTORA.auth.setCurrentUser(updatedSession);
+        ARTORA.utils.showToast('Artist profile updated and synced with your public profile.');
+        renderAllArtistPanels();
       });
     }
 
@@ -656,14 +684,15 @@
           return;
         }
 
-        const profile = ARTORA.store.getArtistProfileOverride();
+        const profile = getActiveArtistProfile();
         const list = ARTORA.store.getSubmissions();
         list.unshift({
           id: 'sub-' + Date.now(),
           title,
-          artistId: profile.id || 'elena',
-          artistName: profile.name || 'Elena Rostova',
-          artistAvatar: profile.avatar || 'images/artists/artist-elena.svg',
+          artistId: profile.id || currentArtistUser.id,
+          artistEmail: currentArtistUser.email,
+          artistName: profile.name || currentArtistUser.name,
+          artistAvatar: profile.avatar || 'images/artists/artist-default.svg',
           category,
           postType,
           price: postType === 'sale' ? price : 0,
@@ -937,6 +966,7 @@
           </div>
         `;
       }
+      if (ARTORA.i18n) ARTORA.i18n.applyTranslations();
     }
 
     const catForm = document.getElementById('admin-add-category-form');

@@ -3,7 +3,7 @@
    Desktop-first adaptations for tablet and mobile viewports
    ========================================================================== */
 
-@media (max-width: 1140px) {
+@media (max-width: 1180px) {
   .categories-grid {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
@@ -11,9 +11,14 @@
   .artists-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
+
+  .nav-link {
+    padding: 0.4rem 0.65rem;
+    font-size: 0.82rem;
+  }
 }
 
-@media (max-width: 960px) {
+@media (max-width: 1040px) {
   .nav-links,
   .auth-controls {
     display: none;
@@ -70,7 +75,11 @@
 @media (max-width: 680px) {
   :root {
     --container-pad: 1.15rem;
-    --header-height: 70px;
+    --header-height: 74px;
+  }
+
+  .brand-logo__img {
+    height: 46px;
   }
 
   .section-header {

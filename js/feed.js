@@ -68,13 +68,13 @@
       card.innerHTML = `
         <header class="feed-card__header">
           <div class="feed-card__author">
-            <img src="${escapeHtml(assetUrl(sub.artistAvatar || 'images/artists/artist-elena.svg'))}" alt="${escapeHtml(sub.artistName)}" class="feed-card__avatar">
+            <img src="${escapeHtml(assetUrl(sub.artistAvatar || 'images/artists/artist-default.svg'))}" alt="${escapeHtml(sub.artistName)}" class="feed-card__avatar">
             <div>
               <span class="feed-card__author-name">${escapeHtml(sub.artistName)}</span>
               <span class="feed-card__meta">Admin Approved &middot; ${escapeHtml(sub.category)}</span>
             </div>
           </div>
-          <a href="${escapeHtml(ARTORA.utils.pageUrl('pages/artist-profile.html?id=' + encodeURIComponent(sub.artistId || 'elena')))}" class="feed-card__profile-link">View Profile</a>
+          <a href="${escapeHtml(ARTORA.utils.pageUrl('pages/artist-profile.html?id=' + encodeURIComponent(sub.artistId || 'dawit')))}" class="feed-card__profile-link">View Profile</a>
         </header>
         <div class="feed-card__media">
           <img src="${escapeHtml(assetUrl(sub.image))}" alt="${escapeHtml(sub.title)}">
@@ -106,6 +106,42 @@
       `;
       feedGrid.prepend(card);
     });
+
+    // Also prepend approved artworks for sale into the homepage Featured Artwork grid
+    const homeArtworkGrid = document.querySelector('main .artwork-grid:not([id])');
+    if (homeArtworkGrid) {
+      approved
+        .filter((sub) => sub.postType === 'sale')
+        .forEach((sub) => {
+          if (homeArtworkGrid.querySelector(`[data-artwork-id="${sub.id}"]`)) return;
+          const artCard = document.createElement('article');
+          artCard.className = 'artwork-card';
+          artCard.dataset.artworkId = sub.id;
+          artCard.innerHTML = `
+            <div class="artwork-card__media">
+              <span class="artwork-card__artist-badge">
+                <img src="${escapeHtml(assetUrl(sub.artistAvatar || 'images/artists/artist-default.svg'))}" alt="${escapeHtml(sub.artistName)}">
+                <span>${escapeHtml(sub.artistName)}</span>
+              </span>
+              <img src="${escapeHtml(assetUrl(sub.image))}" alt="${escapeHtml(sub.title)}">
+              <button type="button" class="artwork-card__save" data-save-artwork="${escapeHtml(sub.id)}" aria-label="Save artwork">&#9825;</button>
+            </div>
+            <div class="artwork-card__body">
+              <div class="artwork-card__top"><span class="artwork-card__category">${escapeHtml(sub.category)}</span><span class="badge badge--available">${escapeHtml(sub.availability || 'Available')}</span></div>
+              <h3 class="artwork-card__title">${escapeHtml(sub.title)}</h3>
+              <p class="artwork-card__artist">by ${escapeHtml(sub.artistName)}</p>
+              <div class="artwork-card__price-row"><span class="artwork-card__price">${formatPrice(sub.price)}</span><span class="artwork-card__dimensions">${escapeHtml(sub.dimensions || '')}</span></div>
+              <div class="artwork-card__actions">
+                <button type="button" class="btn btn--outline btn--sm" data-view-artwork="${escapeHtml(sub.id)}">View Details</button>
+                <button type="button" class="btn btn--primary btn--sm" data-order-artwork="${escapeHtml(sub.id)}">Order</button>
+              </div>
+            </div>
+          `;
+          homeArtworkGrid.prepend(artCard);
+        });
+    }
+
+    if (ARTORA.i18n) ARTORA.i18n.applyTranslations();
   }
 
   function initFeedInteractions() {
