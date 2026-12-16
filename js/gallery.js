@@ -574,7 +574,7 @@
             </p>
           </div>
           <div class="quick-view__price">${formatPrice(art.price)}</div>
-          <p style="color: var(--color-text-muted); font-size: var(--text-sm); margin-bottom: 1rem;">
+          <p style="color: var(--color-text-muted); font-size: var(--text-sm); margin-bottom: 1rem; white-space: pre-line;">
             ${escapeHtml(art.description)}
           </p>
 
