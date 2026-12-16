@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 300" role="img" aria-label="Pencil Drawing medium">
+  <rect width="480" height="300" fill="#F2ECE1"/>
+  <rect x="44" y="34" width="392" height="232" rx="10" fill="#FAF7F1" stroke="#D8CCB9" stroke-width="2"/>
+  <!-- Soft Graphite Hatching Lines -->
+  <g stroke="#252525" stroke-opacity="0.16" stroke-width="2" stroke-linecap="round">
+    <line x1="78" y1="88" x2="195" y2="88"/>
+    <line x1="78" y1="106" x2="175" y2="106"/>
+    <line x1="78" y1="124" x2="150" y2="124"/>
+    <path d="M 88 215 Q 145 155 210 198 T 325 168" fill="none" stroke-opacity="0.28" stroke-width="3"/>
+  </g>
+  <!-- Graphite Pencil -->
+  <g transform="rotate(-28 280 155)">
+    <rect x="135" y="138" width="235" height="22" rx="3" fill="#252525"/>
+    <rect x="355" y="138" width="18" height="22" fill="#B86B4B"/>
+    <polygon points="135,138 102,149 135,160" fill="#E3C8A8"/>
+    <polygon points="114,145 102,149 114,153" fill="#252525"/>
+  </g>
+  <!-- Charcoal Stick -->
+  <g transform="rotate(-14 310 215)">
+    <rect x="210" y="205" width="145" height="16" rx="4" fill="#46423E"/>
+  </g>
+</svg>

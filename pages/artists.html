@@ -70,7 +70,13 @@
       <div class="container">
         <div class="filter-bar">
           <div class="filter-bar__controls">
-            <input type="search" id="artist-search" class="form-control" style="flex: 1; min-width: 220px;" placeholder="Search artist name...">
+            <div class="search-field">
+              <svg class="search-field__icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="11" cy="11" r="8"></circle>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+              </svg>
+              <input type="search" id="artist-search" class="form-control" placeholder="Search artist name...">
+            </div>
             <select id="artist-specialty" class="form-control">
               <option value="all">All Specialties</option>
               <option value="Oil Painting">Oil Painting</option>

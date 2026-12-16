@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 300" role="img" aria-label="Illustration medium">
+  <rect width="480" height="300" fill="#F5EFE4"/>
+  <!-- Sketch Sheet & Ink Flourishes -->
+  <rect x="64" y="34" width="352" height="232" rx="10" fill="#FAF7F1" stroke="#D8CCB9" stroke-width="2"/>
+  <path d="M 108 205 C 155 110, 225 225, 285 112" fill="none" stroke="#B86B4B" stroke-width="4" stroke-linecap="round"/>
+  <path d="M 135 225 C 210 175, 250 185, 325 142" fill="none" stroke="#3D6B4B" stroke-width="3" stroke-linecap="round" stroke-dasharray="6 6"/>
+  <!-- Ink Bottle -->
+  <rect x="108" y="72" width="54" height="58" rx="8" fill="#252525"/>
+  <rect x="120" y="56" width="30" height="18" rx="3" fill="#C8923E"/>
+  <!-- Fountain Pen Nib -->
+  <g transform="rotate(-36 310 150)">
+    <rect x="295" y="138" width="135" height="20" rx="8" fill="#252525"/>
+    <polygon points="295,138 242,148 295,158" fill="#C8923E"/>
+    <line x1="242" y1="148" x2="276" y2="148" stroke="#252525" stroke-width="2.5"/>
+    <circle cx="278" cy="148" r="3.5" fill="#252525"/>
+  </g>
+</svg>

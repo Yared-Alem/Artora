@@ -477,13 +477,40 @@
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  padding: 1.5rem 1.25rem;
+  padding: 0;
+  overflow: hidden;
   background-color: var(--color-surface);
-  border: 1px solid var(--color-border);
+  border: 1px solid var(--color-border-strong);
   border-radius: var(--radius-lg);
-  min-height: 172px;
+  min-height: 215px;
   transition: transform var(--transition-base), box-shadow var(--transition-base),
     border-color var(--transition-base);
+}
+
+.category-card__media {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  background-color: var(--color-secondary);
+  overflow: hidden;
+  border-bottom: 2px solid rgba(200, 146, 62, 0.35);
+}
+
+.category-card__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform var(--transition-slow);
+}
+
+.category-card:hover .category-card__media img {
+  transform: scale(1.06);
+}
+
+.category-card__body {
+  padding: 0.9rem 1rem 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
 }
 
 .category-card:hover,
@@ -494,16 +521,29 @@
 }
 
 .category-card__icon {
-  width: 44px;
-  height: 44px;
-  border-radius: var(--radius-md);
-  background-color: var(--color-bg);
+  position: absolute;
+  top: 0.55rem;
+  left: 0.55rem;
+  z-index: 2;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background-color: rgba(248, 245, 239, 0.94);
   color: var(--color-accent);
+  border: 1px solid var(--color-border-strong);
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  margin-bottom: 1.25rem;
+  font-size: 0.95rem;
+  box-shadow: var(--shadow-xs);
   transition: background-color var(--transition-fast), color var(--transition-fast);
+}
+
+.category-card__title {
+  font-family: var(--font-heading);
+  font-size: 1.05rem;
+  line-height: 1.25;
+  margin-bottom: 0.15rem;
 }
 
 .category-card:hover .category-card__icon,
@@ -1157,6 +1197,27 @@
   outline: none;
   border-color: var(--color-accent);
   box-shadow: 0 0 0 3px var(--color-accent-soft);
+}
+
+.search-field {
+  position: relative;
+  display: flex;
+  align-items: center;
+  flex: 1;
+  min-width: 220px;
+}
+
+.search-field__icon {
+  position: absolute;
+  left: 0.95rem;
+  color: var(--color-text-muted);
+  pointer-events: none;
+  flex-shrink: 0;
+}
+
+.search-field .form-control {
+  width: 100%;
+  padding-left: 2.65rem;
 }
 
 .form-note {
@@ -1827,6 +1888,108 @@
 .badge--rejected {
   background-color: rgba(166, 58, 58, 0.12);
   color: var(--color-danger);
+}
+
+.badge--trending {
+  background-color: rgba(200, 146, 62, 0.22);
+  color: #6B440B;
+}
+
+/* --------------------------------------------------------------------------
+   Explore Page: Masonry Discovery Gallery & Popular Style Chips
+   -------------------------------------------------------------------------- */
+.masonry-grid {
+  columns: 3 300px;
+  column-gap: 1.5rem;
+}
+
+.masonry-card {
+  break-inside: avoid;
+  margin-bottom: 1.5rem;
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-xs);
+  transition: transform var(--transition-base), box-shadow var(--transition-base), border-color var(--transition-base);
+}
+
+.masonry-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-md);
+  border-color: var(--color-ochre);
+}
+
+.masonry-card__media {
+  position: relative;
+  overflow: hidden;
+  background-color: var(--color-secondary);
+}
+
+.masonry-card__media img {
+  width: 100%;
+  height: auto;
+  display: block;
+  object-fit: cover;
+  transition: transform var(--transition-slow);
+}
+
+.masonry-card--tall .masonry-card__media img {
+  aspect-ratio: 3 / 3.7;
+}
+
+.masonry-card--wide .masonry-card__media img {
+  aspect-ratio: 4 / 3;
+}
+
+.masonry-card:hover .masonry-card__media img {
+  transform: scale(1.04);
+}
+
+.masonry-card__body {
+  padding: 1.1rem 1.15rem 1.2rem;
+}
+
+.masonry-card__meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: 0.45rem;
+}
+
+.masonry-card__actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.55rem;
+  margin-top: 0.9rem;
+}
+
+.style-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+.style-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.52rem 1rem;
+  border-radius: var(--radius-pill);
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border-strong);
+  font-size: var(--text-xs);
+  font-weight: 600;
+  color: var(--color-text);
+  transition: background-color var(--transition-fast), color var(--transition-fast), border-color var(--transition-fast);
+}
+
+.style-chip:hover,
+.style-chip.is-active {
+  background-color: var(--color-text);
+  border-color: var(--color-text);
+  color: #FFFFFF;
 }
 
 .table-wrap {

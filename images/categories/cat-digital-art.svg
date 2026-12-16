@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 300" role="img" aria-label="Digital Art medium">
+  <rect width="480" height="300" fill="#EAE2D4"/>
+  <!-- Drawing Tablet -->
+  <rect x="96" y="46" width="288" height="208" rx="16" fill="#252525"/>
+  <rect x="114" y="64" width="252" height="172" rx="8" fill="#FAF6EE"/>
+  <!-- Layered Digital Bezier Shapes on Screen -->
+  <circle cx="215" cy="148" r="54" fill="#B86B4B" opacity="0.88"/>
+  <circle cx="272" cy="134" r="42" fill="#C8923E" opacity="0.78"/>
+  <path d="M 145 204 Q 210 130 278 178 T 344 115" fill="none" stroke="#252525" stroke-width="3.5" stroke-linecap="round"/>
+  <circle cx="145" cy="204" r="5" fill="#3D6B4B"/>
+  <circle cx="344" cy="115" r="5" fill="#3D6B4B"/>
+  <!-- Stylus Pen -->
+  <g transform="rotate(-26 355 185)">
+    <rect x="275" y="178" width="165" height="13" rx="6" fill="#252525" stroke="#FAF6EE" stroke-width="2"/>
+    <polygon points="275,179 254,184.5 275,190" fill="#C8923E"/>
+  </g>
+</svg>

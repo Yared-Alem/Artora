@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Explore — ARTORA</title>
+  <title>Explore Creativity — ARTORA</title>
   <link rel="icon" type="image/png" href="../images/banners/artora-emblem.png">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -58,19 +58,27 @@
   </div>
 
   <main>
+    <!-- Discovery Hero + Prominent Search -->
     <section class="page-hero">
       <div class="container">
-        <span class="eyebrow">Curated Discovery</span>
-        <h1 class="page-hero__title">Explore Creativity on ARTORA</h1>
-        <p class="page-hero__subtitle">Browse disciplines, discover new artists, and search original works across every medium.</p>
-      </div>
-    </section>
+        <span class="eyebrow">Visual Discovery &amp; Inspiration</span>
+        <h1 class="page-hero__title">Explore Creativity</h1>
+        <p class="page-hero__subtitle" style="margin-bottom: 1.5rem;">Discover trending Ethiopian artworks, emerging creative styles, recently uploaded creations, and inspiring artists.</p>
 
-    <section class="section">
-      <div class="container">
-        <div class="filter-bar">
+        <div class="filter-bar" style="margin-bottom: 0;">
           <div class="filter-bar__controls">
-            <input type="search" id="explore-search" class="form-control" style="flex: 1; min-width: 240px;" placeholder="Search artworks or artists by name, title, or medium...">
+            <div class="search-field">
+              <svg class="search-field__icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="11" cy="11" r="8"></circle>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+              </svg>
+              <input type="search" id="explore-search" class="form-control" placeholder="Discover artwork, creative styles, mediums, or artists...">
+            </div>
+            <select id="explore-sort" class="form-control">
+              <option value="featured">Discovery: Recommended</option>
+              <option value="popular">Filter: Most Popular</option>
+              <option value="recent">Filter: Recently Added</option>
+            </select>
           </div>
           <div class="filter-pills" id="explore-category-pills">
             <button type="button" class="filter-pill is-active" data-filter-cat="All">All</button>
@@ -82,8 +90,128 @@
             <button type="button" class="filter-pill" data-filter-cat="Illustration">Illustration</button>
           </div>
         </div>
+      </div>
+    </section>
 
-        <div class="artwork-grid" id="explore-artwork-grid"></div>
+    <!-- Visual Artistic Categories -->
+    <section class="section section--soft" style="padding-block: 3rem;">
+      <div class="container">
+        <div class="section-header" style="margin-bottom: 1.75rem;">
+          <div class="section-header__copy">
+            <span class="eyebrow">Browse By Discipline</span>
+            <h2 class="section-title" style="font-size: 1.75rem;">Visual Artistic Categories</h2>
+          </div>
+          <a href="gallery.html" class="section-link">Looking to Buy? Go to Marketplace &rarr;</a>
+        </div>
+
+        <div class="categories-grid" id="explore-category-cards">
+          <button type="button" class="category-card" data-explore-cat="Pencil Drawing">
+            <span class="category-card__icon" aria-hidden="true">&#9998;</span>
+            <div class="category-card__media"><img src="../images/categories/cat-pencil-drawing.svg" alt="Pencil Drawing medium"></div>
+            <div class="category-card__body"><h3 class="category-card__title">Pencil Drawing</h3><p class="category-card__count">Graphite &amp; Charcoal</p></div>
+          </button>
+          <button type="button" class="category-card" data-explore-cat="Painting">
+            <span class="category-card__icon" aria-hidden="true">&#127912;</span>
+            <div class="category-card__media"><img src="../images/categories/cat-painting.svg" alt="Painting medium"></div>
+            <div class="category-card__body"><h3 class="category-card__title">Painting</h3><p class="category-card__count">Oil, Acrylic &amp; Gouache</p></div>
+          </button>
+          <button type="button" class="category-card" data-explore-cat="Digital Art">
+            <span class="category-card__icon" aria-hidden="true">&#10022;</span>
+            <div class="category-card__media"><img src="../images/categories/cat-digital-art.svg" alt="Digital Art medium"></div>
+            <div class="category-card__body"><h3 class="category-card__title">Digital Art</h3><p class="category-card__count">Concept &amp; Editions</p></div>
+          </button>
+          <button type="button" class="category-card" data-explore-cat="Graphic Design">
+            <span class="category-card__icon" aria-hidden="true">&#9670;</span>
+            <div class="category-card__media"><img src="../images/categories/cat-graphic-design.svg" alt="Graphic Design medium"></div>
+            <div class="category-card__body"><h3 class="category-card__title">Graphic Design</h3><p class="category-card__count">Posters &amp; Typography</p></div>
+          </button>
+          <button type="button" class="category-card" data-explore-cat="Photography">
+            <span class="category-card__icon" aria-hidden="true">&#128247;</span>
+            <div class="category-card__media"><img src="../images/categories/cat-photography.svg" alt="Photography medium"></div>
+            <div class="category-card__body"><h3 class="category-card__title">Photography</h3><p class="category-card__count">Fine Art &amp; Analog</p></div>
+          </button>
+          <button type="button" class="category-card" data-explore-cat="Illustration">
+            <span class="category-card__icon" aria-hidden="true">&#10002;</span>
+            <div class="category-card__media"><img src="../images/categories/cat-illustration.svg" alt="Illustration medium"></div>
+            <div class="category-card__body"><h3 class="category-card__title">Illustration</h3><p class="category-card__count">Ink &amp; Editorial</p></div>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Popular Artistic Styles -->
+    <section class="section" style="padding-bottom: 1.5rem;">
+      <div class="container">
+        <div class="section-header" style="margin-bottom: 1.35rem;">
+          <div class="section-header__copy">
+            <span class="eyebrow">Creative Trends</span>
+            <h2 class="section-title" style="font-size: 1.65rem;">Popular Artistic Styles</h2>
+          </div>
+        </div>
+        <div class="style-chips" id="explore-style-chips">
+          <button type="button" class="style-chip is-active" data-explore-style="All">All Styles</button>
+          <button type="button" class="style-chip" data-explore-style="Impasto & Earth">Impasto &amp; Earth</button>
+          <button type="button" class="style-chip" data-explore-style="Charcoal Portraiture">Charcoal Portraiture</button>
+          <button type="button" class="style-chip" data-explore-style="Tibeb Geometry">Tibeb Geometry</button>
+          <button type="button" class="style-chip" data-explore-style="Sacred Stone">Sacred Stone</button>
+          <button type="button" class="style-chip" data-explore-style="Botanical Ink">Botanical Ink</button>
+          <button type="button" class="style-chip" data-explore-style="Surreal Highlands">Surreal Highlands</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Trending Artwork -->
+    <section class="section" style="padding-block: 2.25rem;">
+      <div class="container">
+        <div class="section-header" style="margin-bottom: 1.5rem;">
+          <div class="section-header__copy">
+            <span class="eyebrow">Most Admired</span>
+            <h2 class="section-title" style="font-size: 1.65rem;">Trending Artwork</h2>
+          </div>
+          <a href="feed.html" class="section-link">Explore Creative Feed &rarr;</a>
+        </div>
+        <div class="artwork-grid" id="explore-trending-grid"></div>
+      </div>
+    </section>
+
+    <!-- Recently Uploaded Creations -->
+    <section class="section section--soft" style="padding-block: 2.75rem;">
+      <div class="container">
+        <div class="section-header" style="margin-bottom: 1.5rem;">
+          <div class="section-header__copy">
+            <span class="eyebrow">Fresh From Studios</span>
+            <h2 class="section-title" style="font-size: 1.65rem;">Recently Uploaded Creations</h2>
+          </div>
+        </div>
+        <div class="artwork-grid" id="explore-recent-grid"></div>
+      </div>
+    </section>
+
+    <!-- Masonry-Style Artwork Discovery Gallery -->
+    <section class="section">
+      <div class="container">
+        <div class="section-header" style="margin-bottom: 1.75rem;">
+          <div class="section-header__copy">
+            <span class="eyebrow">Curated Inspiration Wall</span>
+            <h2 class="section-title" style="font-size: 1.75rem;">Discovery Masonry Gallery</h2>
+            <p class="section-subtitle" id="explore-masonry-status">Browse artworks by visual style, medium, popularity, or recent additions.</p>
+          </div>
+        </div>
+        <div class="masonry-grid" id="explore-masonry-grid"></div>
+      </div>
+    </section>
+
+    <!-- Recommended Artists -->
+    <section class="section section--muted">
+      <div class="container">
+        <div class="section-header" style="margin-bottom: 1.5rem;">
+          <div class="section-header__copy">
+            <span class="eyebrow">Creators Spotlight</span>
+            <h2 class="section-title" style="font-size: 1.65rem;">Recommended Artists</h2>
+          </div>
+          <a href="artists.html" class="section-link">All Artists &rarr;</a>
+        </div>
+        <div class="artists-grid" id="explore-artists-grid"></div>
       </div>
     </section>
   </main>

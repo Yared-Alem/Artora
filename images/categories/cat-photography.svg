@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 300" role="img" aria-label="Photography medium">
+  <rect width="480" height="300" fill="#E9DFCF"/>
+  <!-- Classic Camera Body -->
+  <rect x="115" y="84" width="250" height="156" rx="18" fill="#252525"/>
+  <rect x="115" y="84" width="250" height="40" rx="14" fill="#D5CCB9"/>
+  <rect x="182" y="64" width="116" height="26" rx="8" fill="#CFC5B2"/>
+  <circle cx="150" cy="104" r="10" fill="#B86B4B"/>
+  <circle cx="332" cy="104" r="12" fill="#252525"/>
+  <!-- Camera Lens -->
+  <circle cx="240" cy="166" r="56" fill="#D5CCB9"/>
+  <circle cx="240" cy="166" r="44" fill="#1D1B1A"/>
+  <circle cx="240" cy="166" r="28" fill="#32302E" stroke="#C8923E" stroke-width="2.5"/>
+  <circle cx="228" cy="154" r="8" fill="#FAF6EE" opacity="0.45"/>
+</svg>

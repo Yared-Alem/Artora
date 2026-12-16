@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 300" role="img" aria-label="Graphic Design medium">
+  <rect width="480" height="300" fill="#F4EEE3"/>
+  <!-- Swiss Grid Guides -->
+  <g stroke="#252525" stroke-opacity="0.12" stroke-width="1.5">
+    <line x1="120" y1="24" x2="120" y2="276"/>
+    <line x1="240" y1="24" x2="240" y2="276"/>
+    <line x1="360" y1="24" x2="360" y2="276"/>
+    <line x1="36" y1="100" x2="444" y2="100"/>
+    <line x1="36" y1="200" x2="444" y2="200"/>
+  </g>
+  <!-- Color Swatch Cards -->
+  <rect x="92" y="64" width="128" height="164" rx="8" fill="#FFFFFF" stroke="#D5C8B5" stroke-width="2"/>
+  <rect x="108" y="80" width="96" height="84" rx="4" fill="#B86B4B"/>
+  <text x="110" y="194" font-family="Georgia, serif" font-size="22" font-weight="700" fill="#252525">Aa</text>
+  <rect x="150" y="182" width="50" height="10" rx="3" fill="#C8923E"/>
+  <!-- Typography & Geometric Ruler -->
+  <circle cx="318" cy="146" r="64" fill="none" stroke="#252525" stroke-width="12"/>
+  <circle cx="318" cy="146" r="24" fill="#3D6B4B"/>
+  <rect x="215" y="216" width="190" height="24" rx="4" fill="#252525"/>
+  <g stroke="#FAF6EE" stroke-width="2">
+    <line x1="235" y1="216" x2="235" y2="228"/>
+    <line x1="260" y1="216" x2="260" y2="225"/>
+    <line x1="285" y1="216" x2="285" y2="228"/>
+    <line x1="310" y1="216" x2="310" y2="225"/>
+    <line x1="335" y1="216" x2="335" y2="228"/>
+    <line x1="360" y1="216" x2="360" y2="225"/>
+    <line x1="385" y1="216" x2="385" y2="228"/>
+  </g>
+</svg>

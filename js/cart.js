@@ -43,7 +43,7 @@
     }
   }
 
-  function addArtworkToCart(artworkId) {
+  function addArtworkToCart(artworkId, openOnAdd = true) {
     const artwork = ARTORA.data.artworks[artworkId];
     if (!artwork) return;
 
@@ -62,10 +62,12 @@
     } else {
       ARTORA.utils.showToast(`"${artwork.title}" is already in your art cart.`);
     }
-    openDrawer();
+    if (openOnAdd) {
+      openDrawer();
+    }
   }
 
-  function handleOrderClick(artworkId) {
+  function handleOrderClick(artworkId, openOnAdd = true) {
     const artwork = ARTORA.data.artworks[artworkId];
     if (!artwork) return;
 
@@ -74,12 +76,13 @@
       return;
     }
 
-    ARTORA.auth.requireAuth(
-      `Please sign in or register to order "${artwork.title}" by ${artwork.artistName}. After authenticating, we'll continue your order right away.`,
-      () => {
-        addArtworkToCart(artworkId);
-      }
-    );
+    const actionMessage = openOnAdd
+      ? `Please sign in or register to order "${artwork.title}" by ${artwork.artistName}. After authenticating, we'll continue your order right away.`
+      : `Please sign in or register to add "${artwork.title}" by ${artwork.artistName} to your cart.`;
+
+    ARTORA.auth.requireAuth(actionMessage, () => {
+      addArtworkToCart(artworkId, openOnAdd);
+    });
   }
 
   function renderCart() {
@@ -151,9 +154,14 @@
     });
 
     document.addEventListener('click', (event) => {
+      const addCartBtn = event.target.closest('[data-add-cart]');
+      if (addCartBtn) {
+        handleOrderClick(addCartBtn.dataset.addCart, false);
+        return;
+      }
       const orderBtn = event.target.closest('[data-order-artwork]');
       if (orderBtn) {
-        handleOrderClick(orderBtn.dataset.orderArtwork);
+        handleOrderClick(orderBtn.dataset.orderArtwork, true);
       }
     });
 

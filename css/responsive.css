@@ -32,6 +32,11 @@
     grid-template-columns: 1fr;
   }
 
+  .hero__visual {
+    justify-self: center;
+    max-width: 480px;
+  }
+
   .hero__spotlight {
     left: 1rem;
     bottom: 1rem;
@@ -130,6 +135,10 @@
     grid-template-columns: 1fr;
   }
 
+  .masonry-grid {
+    columns: 1;
+  }
+
   .footer-grid {
     grid-template-columns: 1fr;
     gap: 2rem;
@@ -139,8 +148,13 @@
     gap: 1.5rem;
   }
 
+  .hero__visual {
+    max-width: 100%;
+  }
+
   .hero__spotlight {
     position: static;
+    width: 100%;
     max-width: 100%;
     margin-top: 1rem;
   }

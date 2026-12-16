@@ -57,7 +57,7 @@
                 ${
                   isSold
                     ? '<button type="button" class="btn btn--dark btn--sm" disabled>Sold Out</button>'
-                    : `<button type="button" class="btn btn--primary btn--sm" data-order-artwork="${escapeHtml(art.id)}">Order</button>`
+                    : `<button type="button" class="btn btn--primary btn--sm" data-add-cart="${escapeHtml(art.id)}">Add to Cart</button>`
                 }
               </div>
             </div>
@@ -70,13 +70,278 @@
     if (ARTORA.i18n) ARTORA.i18n.applyTranslations();
   }
 
-  function initArtworkFilterPage(gridId, searchId, pillsId, availabilitySelectId) {
-    const grid = document.getElementById(gridId);
+  function initExplorePage() {
+    const artistsGrid = document.getElementById('explore-artists-grid');
+    const masonryGrid = document.getElementById('explore-masonry-grid');
+    if (!artistsGrid || !masonryGrid) return;
+
+    const searchInput = document.getElementById('explore-search');
+    const sortSelect = document.getElementById('explore-sort');
+    const pills = document.querySelectorAll('#explore-category-pills [data-filter-cat]');
+    const catCards = document.querySelectorAll('#explore-category-cards [data-explore-cat]');
+    const styleChipsEl = document.getElementById('explore-style-chips');
+    const trendingGrid = document.getElementById('explore-trending-grid');
+    const recentGrid = document.getElementById('explore-recent-grid');
+    const masonryStatus = document.getElementById('explore-masonry-status');
+    const { escapeHtml, assetUrl } = ARTORA.utils;
+
+    const urlParams = new URLSearchParams(window.location.search);
+    let selectedCategory = urlParams.get('category') || 'All';
+    let selectedStyle = urlParams.get('style') || 'All';
+
+    if (styleChipsEl && styleChipsEl.children.length === 0) {
+      const styles = ['All'];
+      Object.values(ARTORA.data.artworks).forEach((art) => {
+        if (art.style && !styles.includes(art.style)) {
+          styles.push(art.style);
+        }
+      });
+      styleChipsEl.innerHTML = styles
+        .map(
+          (style) =>
+            `<button type="button" class="style-chip" data-style-filter="${escapeHtml(style)}">${escapeHtml(
+              style === 'All' ? 'All Styles' : style
+            )}</button>`
+        )
+        .join('');
+    }
+
+    function getChipStyle(btn) {
+      return btn.dataset.styleFilter || btn.dataset.exploreStyle || btn.textContent.trim();
+    }
+
+    function updateActiveControls() {
+      pills.forEach((pill) => {
+        pill.classList.toggle('is-active', pill.dataset.filterCat === selectedCategory);
+      });
+      catCards.forEach((card) => {
+        card.classList.toggle('is-selected', card.dataset.exploreCat === selectedCategory);
+      });
+      if (styleChipsEl) {
+        styleChipsEl.querySelectorAll('.style-chip').forEach((chip) => {
+          chip.classList.toggle('is-active', getChipStyle(chip) === selectedStyle);
+        });
+      }
+    }
+
+    function sortArtworks(list, mode) {
+      return list.slice().sort((a, b) => {
+        if (mode === 'popular') {
+          return Number(b.popularity || 0) - Number(a.popularity || 0);
+        }
+        if (mode === 'recent') {
+          return String(b.createdAt || '').localeCompare(String(a.createdAt || ''));
+        }
+        const trendDiff = Number(Boolean(b.trending)) - Number(Boolean(a.trending));
+        if (trendDiff !== 0) return trendDiff;
+        return Number(b.popularity || 0) - Number(a.popularity || 0);
+      });
+    }
+
+    function buildDiscoveryCard(art, badgeText = '') {
+      const artistObj = ARTORA.data.artists[art.artistId] || {};
+      const artistAvatar = artistObj.avatar || 'images/artists/artist-default.svg';
+      const badgeMarkup = badgeText
+        ? `<span class="badge ${art.trending ? 'badge--trending' : 'badge--available'}">${escapeHtml(badgeText)}</span>`
+        : `<span class="artwork-card__dimensions">${escapeHtml(art.style || art.dimensions)}</span>`;
+
+      return `
+        <article class="artwork-card" data-artwork-id="${escapeHtml(art.id)}">
+          <div class="artwork-card__media">
+            <span class="artwork-card__artist-badge">
+              <img src="${escapeHtml(assetUrl(artistAvatar))}" alt="${escapeHtml(art.artistName)}">
+              <span>${escapeHtml(art.artistName)}</span>
+            </span>
+            <img src="${escapeHtml(assetUrl(art.image))}" alt="${escapeHtml(art.title)}">
+            <button type="button" class="artwork-card__save" data-save-artwork="${escapeHtml(art.id)}" aria-label="Save ${escapeHtml(art.title)}">&#9825;</button>
+          </div>
+          <div class="artwork-card__body">
+            <div class="artwork-card__top">
+              <span class="artwork-card__category">${escapeHtml(art.category)}</span>
+              ${badgeMarkup}
+            </div>
+            <h3 class="artwork-card__title">${escapeHtml(art.title)}</h3>
+            <p style="font-size: var(--text-xs); color: var(--color-text-muted); margin-bottom: 1rem;">by ${escapeHtml(art.artistName)} &middot; ${escapeHtml(art.style || art.medium)}</p>
+            <div class="artwork-card__actions">
+              <a href="artwork-details.html?id=${escapeHtml(art.id)}" class="btn btn--primary btn--sm">View Artwork</a>
+              <a href="artist-profile.html?id=${escapeHtml(art.artistId)}" class="btn btn--outline btn--sm">Explore Artist</a>
+            </div>
+          </div>
+        </article>
+      `;
+    }
+
+    function buildMasonryCard(art, idx) {
+      const artistObj = ARTORA.data.artists[art.artistId] || {};
+      const artistAvatar = artistObj.avatar || 'images/artists/artist-default.svg';
+      const aspectClass = idx % 3 === 0 ? 'masonry-card--tall' : idx % 3 === 2 ? 'masonry-card--wide' : '';
+
+      return `
+        <article class="masonry-card ${aspectClass}" data-artwork-id="${escapeHtml(art.id)}">
+          <div class="masonry-card__media">
+            <span class="artwork-card__artist-badge">
+              <img src="${escapeHtml(assetUrl(artistAvatar))}" alt="${escapeHtml(art.artistName)}">
+              <span>${escapeHtml(art.artistName)}</span>
+            </span>
+            <img src="${escapeHtml(assetUrl(art.image))}" alt="${escapeHtml(art.title)}">
+            <button type="button" class="artwork-card__save" data-save-artwork="${escapeHtml(art.id)}" aria-label="Save ${escapeHtml(art.title)}">&#9825;</button>
+          </div>
+          <div class="masonry-card__body">
+            <div class="masonry-card__meta">
+              <span class="artwork-card__category">${escapeHtml(art.category)}</span>
+              ${art.trending ? '<span class="badge badge--trending">Trending</span>' : `<span class="artwork-card__dimensions">${escapeHtml(art.style || art.medium)}</span>`}
+            </div>
+            <h3 class="artwork-card__title">${escapeHtml(art.title)}</h3>
+            <p style="font-size: var(--text-xs); color: var(--color-text-muted);">by ${escapeHtml(art.artistName)}${art.style ? ` &middot; ${escapeHtml(art.style)}` : ''}</p>
+            <div class="masonry-card__actions">
+              <a href="artwork-details.html?id=${escapeHtml(art.id)}" class="btn btn--primary btn--sm">View Artwork</a>
+              <a href="artist-profile.html?id=${escapeHtml(art.artistId)}" class="btn btn--outline btn--sm">Explore Artist</a>
+            </div>
+          </div>
+        </article>
+      `;
+    }
+
+    function renderExplore() {
+      const q = searchInput ? searchInput.value.trim().toLowerCase() : '';
+      const sortMode = sortSelect ? sortSelect.value : 'featured';
+      const allArtworks = Object.values(ARTORA.data.artworks);
+
+      const matchedArtworks = allArtworks.filter((art) => {
+        const matchesCat = selectedCategory === 'All' || art.category === selectedCategory;
+        const matchesStyle = selectedStyle === 'All' || (art.style || '') === selectedStyle;
+        const matchesQ =
+          !q ||
+          art.title.toLowerCase().includes(q) ||
+          art.artistName.toLowerCase().includes(q) ||
+          art.category.toLowerCase().includes(q) ||
+          art.medium.toLowerCase().includes(q) ||
+          (art.style || '').toLowerCase().includes(q);
+        return matchesCat && matchesStyle && matchesQ;
+      });
+
+      if (trendingGrid) {
+        const trendingPool = matchedArtworks.filter((art) => art.trending);
+        const trendingList = sortArtworks(trendingPool.length ? trendingPool : matchedArtworks, 'popular').slice(0, 3);
+        trendingGrid.innerHTML =
+          trendingList.length === 0
+            ? '<p style="grid-column: 1 / -1; color: var(--color-text-muted);">No trending creations matched your filter.</p>'
+            : trendingList.map((art) => buildDiscoveryCard(art, 'Trending')).join('');
+      }
+
+      if (recentGrid) {
+        const recentList = sortArtworks(matchedArtworks, 'recent').slice(0, 3);
+        recentGrid.innerHTML =
+          recentList.length === 0
+            ? '<p style="grid-column: 1 / -1; color: var(--color-text-muted);">No recent creations matched your filter.</p>'
+            : recentList.map((art) => buildDiscoveryCard(art, art.createdAt || 'Recent')).join('');
+      }
+
+      const sortedMasonry = sortArtworks(matchedArtworks, sortMode);
+      masonryGrid.innerHTML =
+        sortedMasonry.length === 0
+          ? '<p style="color: var(--color-text-muted);">No artworks matched your discovery filter. Try another style, category, or search term.</p>'
+          : sortedMasonry.map((art, idx) => buildMasonryCard(art, idx)).join('');
+
+      if (masonryStatus) {
+        masonryStatus.textContent = `Showing ${sortedMasonry.length} creative ${sortedMasonry.length === 1 ? 'work' : 'works'}`;
+      }
+
+      const matchedArtists = Object.values(ARTORA.data.artists).filter((artist) => {
+        const hasCatWork =
+          selectedCategory === 'All' ||
+          allArtworks.some((w) => w.artistId === artist.id && w.category === selectedCategory) ||
+          artist.specialty.toLowerCase().includes(selectedCategory.toLowerCase().split(' ')[0]);
+        const hasStyleWork =
+          selectedStyle === 'All' ||
+          allArtworks.some((w) => w.artistId === artist.id && (w.style || '') === selectedStyle);
+        const matchesQ =
+          !q ||
+          artist.name.toLowerCase().includes(q) ||
+          artist.specialty.toLowerCase().includes(q) ||
+          artist.location.toLowerCase().includes(q);
+        return hasCatWork && hasStyleWork && matchesQ;
+      });
+
+      artistsGrid.innerHTML =
+        matchedArtists.length === 0
+          ? '<p style="grid-column: 1 / -1; color: var(--color-text-muted);">No recommended artists matched your filter.</p>'
+          : matchedArtists
+              .map((artist) => {
+                const portfolio = (artist.portfolio && artist.portfolio.length ? artist.portfolio : ['images/banners/hero-gallery.svg']).slice(0, 4);
+                const slides = portfolio
+                  .map((src, i) => `<img src="${escapeHtml(assetUrl(src))}" alt="${escapeHtml(artist.name)} showcase ${i + 1}" class="artist-card__slide ${i === 0 ? 'is-active' : ''}">`)
+                  .join('');
+                return `
+                  <article class="artist-card">
+                    <div class="artist-card__top">
+                      <img src="${escapeHtml(assetUrl(artist.avatar))}" alt="${escapeHtml(artist.name)}" class="artist-card__avatar">
+                      <div>
+                        <h3 class="artist-card__name">${escapeHtml(artist.name)}</h3>
+                        <div class="artist-card__specialty">${escapeHtml(artist.specialty)}</div>
+                        <div class="artist-card__location">${escapeHtml(artist.location)}</div>
+                      </div>
+                    </div>
+                    <div class="artist-card__showcase">
+                      ${slides}
+                      <span class="artist-card__slide-counter">1 / ${portfolio.length}</span>
+                    </div>
+                    <a href="artist-profile.html?id=${escapeHtml(artist.id)}" class="btn btn--outline btn--full btn--sm">Explore Artist</a>
+                  </article>
+                `;
+              })
+              .join('');
+
+      if (ARTORA.initArtistShowcases) ARTORA.initArtistShowcases();
+      if (ARTORA.i18n) ARTORA.i18n.applyTranslations();
+    }
+
+    pills.forEach((pill) => {
+      pill.addEventListener('click', () => {
+        selectedCategory = pill.dataset.filterCat;
+        updateActiveControls();
+        renderExplore();
+      });
+    });
+
+    catCards.forEach((card) => {
+      card.addEventListener('click', () => {
+        const nextCat = card.dataset.exploreCat;
+        selectedCategory = selectedCategory === nextCat ? 'All' : nextCat;
+        updateActiveControls();
+        renderExplore();
+        masonryGrid.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      });
+    });
+
+    if (styleChipsEl) {
+      styleChipsEl.addEventListener('click', (event) => {
+        const chip = event.target.closest('.style-chip');
+        if (!chip) return;
+        const nextStyle = getChipStyle(chip);
+        selectedStyle = selectedStyle === nextStyle && nextStyle !== 'All' ? 'All' : nextStyle;
+        updateActiveControls();
+        renderExplore();
+      });
+    }
+
+    if (searchInput) searchInput.addEventListener('input', renderExplore);
+    if (sortSelect) sortSelect.addEventListener('change', renderExplore);
+
+    updateActiveControls();
+    renderExplore();
+  }
+
+  function initMarketplacePage() {
+    const grid = document.getElementById('gallery-artwork-grid');
     if (!grid) return;
 
-    const searchInput = document.getElementById(searchId);
-    const pills = document.querySelectorAll(`#${pillsId} [data-filter-cat]`);
-    const availSelect = availabilitySelectId ? document.getElementById(availabilitySelectId) : null;
+    const searchInput = document.getElementById('gallery-search');
+    const pills = document.querySelectorAll('#gallery-category-pills [data-filter-cat]');
+    const availSelect = document.getElementById('gallery-availability');
+    const priceSelect = document.getElementById('gallery-price-range');
+    const sortSelect = document.getElementById('gallery-sort');
+    const countLabel = document.getElementById('gallery-results-count');
 
     const urlParams = new URLSearchParams(window.location.search);
     let selectedCategory = urlParams.get('category') || 'All';
@@ -90,8 +355,11 @@
     function applyFilters() {
       const q = searchInput ? searchInput.value.trim().toLowerCase() : '';
       const availOnly = availSelect ? availSelect.value === 'available' : false;
+      const priceRange = priceSelect ? priceSelect.value : 'all';
+      const sortMode = sortSelect ? sortSelect.value : 'newest';
+      const allArtworks = Object.values(ARTORA.data.artworks);
 
-      const filtered = Object.values(ARTORA.data.artworks).filter((art) => {
+      let filtered = allArtworks.filter((art) => {
         const matchesCat = selectedCategory === 'All' || art.category === selectedCategory;
         const matchesQuery =
           !q ||
@@ -99,8 +367,29 @@
           art.artistName.toLowerCase().includes(q) ||
           art.category.toLowerCase().includes(q);
         const matchesAvail = !availOnly || !art.availability.toLowerCase().includes('sold');
-        return matchesCat && matchesQuery && matchesAvail;
+
+        const price = Number(art.price || 0);
+        let matchesPrice = true;
+        if (priceRange === 'under3000') matchesPrice = price < 3000;
+        else if (priceRange === '3000to5000') matchesPrice = price >= 3000 && price <= 5000;
+        else if (priceRange === 'above5000') matchesPrice = price > 5000;
+
+        return matchesCat && matchesQuery && matchesAvail && matchesPrice;
       });
+
+      if (sortMode === 'newest') {
+        filtered = filtered.slice().sort((a, b) => String(b.createdAt || '').localeCompare(String(a.createdAt || '')));
+      } else if (sortMode === 'popular') {
+        filtered = filtered.slice().sort((a, b) => Number(b.popularity || 0) - Number(a.popularity || 0));
+      } else if (sortMode === 'price-asc') {
+        filtered = filtered.slice().sort((a, b) => Number(a.price) - Number(b.price));
+      } else if (sortMode === 'price-desc') {
+        filtered = filtered.slice().sort((a, b) => Number(b.price) - Number(a.price));
+      }
+
+      if (countLabel) {
+        countLabel.textContent = `Showing ${filtered.length} of ${allArtworks.length} artworks`;
+      }
 
       renderArtworkCards(grid, filtered);
     }
@@ -115,6 +404,8 @@
 
     if (searchInput) searchInput.addEventListener('input', applyFilters);
     if (availSelect) availSelect.addEventListener('change', applyFilters);
+    if (priceSelect) priceSelect.addEventListener('change', applyFilters);
+    if (sortSelect) sortSelect.addEventListener('change', applyFilters);
 
     updateActivePill();
     applyFilters();
@@ -271,10 +562,17 @@
             <span class="badge ${badgeClass}">${escapeHtml(art.availability)}</span>
           </div>
           <h1 class="section-title" style="margin-bottom: 0.4rem;">${escapeHtml(art.title)}</h1>
-          <p style="font-size: var(--text-base); color: var(--color-text-muted); margin-bottom: 1rem;">
-            by <a href="artist-profile.html?id=${escapeHtml(art.artistId)}" style="color: var(--color-accent); font-weight: 500;">${escapeHtml(art.artistName)}</a>
-            ${artist ? ` &middot; ${escapeHtml(artist.location)}` : ''}
-          </p>
+          <div style="display: flex; align-items: center; gap: 0.85rem; margin-bottom: 1rem;">
+            ${
+              artist && artist.avatar
+                ? `<img src="${escapeHtml(assetUrl(artist.avatar))}" alt="${escapeHtml(art.artistName)}" style="width: 44px; height: 44px; border-radius: 50%; object-fit: cover; border: 2px solid var(--color-ochre);">`
+                : ''
+            }
+            <p style="font-size: var(--text-base); color: var(--color-text-muted); margin: 0;">
+              by <a href="artist-profile.html?id=${escapeHtml(art.artistId)}" style="color: var(--color-accent); font-weight: 600;">${escapeHtml(art.artistName)}</a>
+              ${artist ? `<br><span style="font-size: var(--text-xs);">${escapeHtml(artist.specialty)} &middot; ${escapeHtml(artist.location)}</span>` : ''}
+            </p>
+          </div>
           <div class="quick-view__price">${formatPrice(art.price)}</div>
           <p style="color: var(--color-text-muted); font-size: var(--text-sm); margin-bottom: 1rem;">
             ${escapeHtml(art.description)}
@@ -291,7 +589,7 @@
             ${
               isSold
                 ? '<button type="button" class="btn btn--dark" disabled>Sold Out</button>'
-                : `<button type="button" class="btn btn--primary" data-order-artwork="${escapeHtml(art.id)}">Add to Cart &amp; Order</button>`
+                : `<button type="button" class="btn btn--primary" data-add-cart="${escapeHtml(art.id)}">Add to Cart</button><button type="button" class="btn btn--dark" data-order-artwork="${escapeHtml(art.id)}">Order Now</button>`
             }
             <button type="button" class="btn btn--outline" data-save-artwork="${escapeHtml(art.id)}">Save to Favorites</button>
             <a href="artist-profile.html?id=${escapeHtml(art.artistId)}" class="btn btn--ghost">View Artist Profile</a>
@@ -304,8 +602,8 @@
   }
 
   document.addEventListener('DOMContentLoaded', () => {
-    initArtworkFilterPage('explore-artwork-grid', 'explore-search', 'explore-category-pills', null);
-    initArtworkFilterPage('gallery-artwork-grid', 'gallery-search', 'gallery-category-pills', 'gallery-availability');
+    initExplorePage();
+    initMarketplacePage();
     initArtistsDirectory();
     initArtistProfilePage();
     initArtworkDetailsPage();
